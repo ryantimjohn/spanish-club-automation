@@ -35,6 +35,20 @@
   "ticket_end": "2026-12-10T01:30:00Z",
   "title": "Spanish Club for Socialists H Street at the DC Liberation Center"
  },
+ "evt-AvLh7FQMno9wLjw": {
+  "draft": false,
+  "eventbrite_id": "2005903038987",
+  "eventbrite_url": "https://www.eventbrite.com/e/spanish-club-for-socialists-online-tickets-2005903038987",
+  "fingerprint": "eef8e2393040303c",
+  "image_sha": "2791038ca359ab12",
+  "luma_url": "https://luma.com/spanish-rm0h",
+  "made_by": "sync",
+  "start": "2027-01-07T00:00:00.000Z",
+  "status": "published",
+  "ticket_class_id": "3462650653",
+  "ticket_end": "2027-01-07T00:45:00Z",
+  "title": "Spanish Club for Socialists - Online"
+ },
  "evt-E2cvmmr1tPhbB3J": {
   "draft": false,
   "eventbrite_id": "2004695980643",
