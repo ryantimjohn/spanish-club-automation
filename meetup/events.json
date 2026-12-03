@@ -25,6 +25,19 @@
   "status": "published",
   "title": "Spanish Club for Socialists H Street at the DC Liberation Center"
  },
+ "evt-AvLh7FQMno9wLjw": {
+  "draft": false,
+  "fingerprint": "5b6a8da7db497a88",
+  "image_sha": "2791038ca359ab12",
+  "luma_url": "https://luma.com/spanish-rm0h",
+  "made_by": "sync",
+  "meetup_event_id": "317682912",
+  "meetup_url": "https://www.meetup.com/spanishclubforsocialists/events/317682912/",
+  "photo": true,
+  "start": "2027-01-07T00:00:00.000Z",
+  "status": "published",
+  "title": "Spanish Club for Socialists - Online"
+ },
  "evt-E2cvmmr1tPhbB3J": {
   "luma_url": "https://luma.com/fdfiostx",
   "made_by": "hand (browser), 2026-11-10",
