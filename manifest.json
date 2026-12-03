@@ -1,6 +1,6 @@
 {
  "about": "Posts the Spanish Club for Socialists Instagram account may publish. Only posts listed under 'approved' with a matching fingerprint are ever posted.",
- "built_at": "2026-11-16T10:57:09+00:00",
+ "built_at": "2026-12-03T03:58:25+00:00",
  "timezone": "America/New_York",
  "items": [
   {
@@ -666,10 +666,11 @@
    "slides": [
     {
      "image": "images/2026-12-04-cover.jpg",
-     "sha256": "884cbd6e1a585d9900d1200f57831be568f616ad168f44a642ca49a278280850",
+     "sha256": "11e356dcb2be5603dd7893fea1615a59d8be710629634d8d972b10fe23b42d34",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-2ey3",
+      "https://luma.com/spanish-0rxj",
       "https://luma.com/spanish-4kys"
      ]
     },
@@ -677,6 +678,11 @@
      "image": "images/2026-12-07-st-stephens-45.jpg",
      "sha256": "8357d8715c7e95bef2d117ee4bd4ba4450f3977a11114c191faf2a3fad32e9a1",
      "event": "https://luma.com/spanish-2ey3"
+    },
+    {
+     "image": "images/2026-12-09-liberation-center-45.jpg",
+     "sha256": "8fac15d0cf50bd1ff546920ac5cb122e33d9ebc1dfae05152226d71f364203b8",
+     "event": "https://luma.com/spanish-0rxj"
     },
     {
      "image": "images/2026-12-09-online-45.jpg",
@@ -701,6 +707,10 @@
      "event": "https://luma.com/spanish-2ey3"
     },
     {
+     "text": "Wed Dec 9 · 7:00–8:30 PM · DC Liberation Center (@dcliberationcenter), 337 H St NE",
+     "event": "https://luma.com/spanish-0rxj"
+    },
+    {
      "text": "Wed Dec 9 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-4kys"
     },
@@ -716,6 +726,7 @@
    ],
    "events": {
     "https://luma.com/spanish-2ey3": "2026-12-07T19:00",
+    "https://luma.com/spanish-0rxj": "2026-12-09T19:00",
     "https://luma.com/spanish-4kys": "2026-12-09T19:00"
    },
    "depends_on": null,
@@ -726,7 +737,7 @@
      "https://luma.com/spanish-2ey3"
     ]
    },
-   "fingerprint": "93cdb7be03053b7e9cb2b30974b2961bdcc42257544c0dd9f3c1059f88e32dbf"
+   "fingerprint": "e9cd34d133d0e63e61201a9decf327af7d7d20a927832977297ac288aef0e554"
   },
   {
    "id": "2026-12-04-cover-story",
@@ -736,14 +747,15 @@
    "slides": [
     {
      "image": "images/2026-12-04-cover-story.jpg",
-     "sha256": "9446d9973b20a00ff028ed83047aee2f2d7f153a3ad5713f69baad848888bbea",
+     "sha256": "2501c0e8b13c73ffcc556052669a41bca4610f158d82dc5199e016ed04c2ffc6",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-2ey3",
+      "https://luma.com/spanish-0rxj",
       "https://luma.com/spanish-4kys"
      ],
      "video": "videos/2026-12-04-cover-story.mp4",
-     "video_sha256": "03f5b6a125a0f782769dcc38c644024cdcd8d49983f1fb0b5430fbd6fc6203c3",
+     "video_sha256": "78ce91feff205f19f99f43a948ff57c4b6fe2971faa812e45b7f24d4e416927e",
      "music": {
       "title": "Paisano",
       "performer": "Manuel Jesús (El Cieguito) Calle",
@@ -756,10 +768,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-2ey3": "2026-12-07T19:00",
+    "https://luma.com/spanish-0rxj": "2026-12-09T19:00",
     "https://luma.com/spanish-4kys": "2026-12-09T19:00"
    },
    "depends_on": "2026-12-04-carousel",
-   "fingerprint": "a3540cc09e28a39f719a1a2ccb39ff045fdf32bedfed06c383b76e110d5828e5"
+   "fingerprint": "2e1bf26d708ab40c012c563b9247f72cb1e8a7851e14831324aa2274fa6d3065"
   },
   {
    "id": "2026-12-07-story",
@@ -816,6 +829,34 @@
    },
    "depends_on": null,
    "fingerprint": "a299f9bed9e9a4648b87a12033ddda46707226be882893273b0dabedd0c179cc"
+  },
+  {
+   "id": "2026-12-09-liberation-center-story",
+   "kind": "story",
+   "what": "Night-before Story: DC Liberation Center",
+   "post_at": "2026-12-08T21:01",
+   "slides": [
+    {
+     "image": "images/2026-12-09-liberation-center-story.jpg",
+     "sha256": "54d505d4c1e24fce4db5ee1cc264ef30e80dadbbb392b9d32e7a46ff5bd97add",
+     "event": "https://luma.com/spanish-0rxj",
+     "video": "videos/2026-12-09-liberation-center-story.mp4",
+     "video_sha256": "ee7930677ef7af6e34218720da852c0adc05dbd732e7f1ae02622216254ddd1d",
+     "music": {
+      "title": "La paloma azul",
+      "performer": "Jesús Abrego / Leopoldo Picazo",
+      "year": "1907",
+      "record": "Victor 62039",
+      "source": "https://www.loc.gov/item/jukebox-6537/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-0rxj": "2026-12-09T19:00"
+   },
+   "depends_on": null,
+   "fingerprint": "79361ee2950409e2280edd0734e502dcd3655e80754dd0699dd649af7af6db1b"
   },
   {
    "id": "2026-12-11-carousel",
@@ -3938,8 +3979,6 @@
   "2026-11-27-cover-story": "f4b5d5b951453dd079e3d241ed1cbb6fa89348966202a650341cf6308cac7406",
   "2026-11-30-story": "9e163497c188dd974411f1048b23ee4523b63eed353d2778cd8908d832a63cf4",
   "2026-12-02-story": "149365ddba64c92458e15b5c078fff676b409d5dde2f45aa71790db5e8220a90",
-  "2026-12-04-carousel": "93cdb7be03053b7e9cb2b30974b2961bdcc42257544c0dd9f3c1059f88e32dbf",
-  "2026-12-04-cover-story": "a3540cc09e28a39f719a1a2ccb39ff045fdf32bedfed06c383b76e110d5828e5",
   "2026-12-07-story": "6138ec888538c30911e2848ce96ce66eceab1b66c0dea5dc5c39ca878868d6cc",
   "2026-12-09-story": "a299f9bed9e9a4648b87a12033ddda46707226be882893273b0dabedd0c179cc",
   "2026-12-11-carousel": "2f81c461ad6220e8109c47f5638f2e4b581ee0776825f521fde8dcc0406e0d73",
@@ -4019,6 +4058,9 @@
   "2027-05-07-carousel": "42e315bcac0702e7235ab457014477a1dcb25c5ad2987e8dd343b80f0069f6a6",
   "2027-05-07-cover-story": "b3d32584e76f61836f47d2f3e5ec1701e92de5cf81f8edd36397506d07293182",
   "2027-05-10-story": "02e42110c8233661bb1181d945c9ad695d6b373608306211f5790c43e3125880",
-  "2027-05-12-story": "eac44b502c4123c25aed240c1fbe7d53c101f44ab1599336c0edd22abfeca7d6"
+  "2027-05-12-story": "eac44b502c4123c25aed240c1fbe7d53c101f44ab1599336c0edd22abfeca7d6",
+  "2026-12-04-carousel": "e9cd34d133d0e63e61201a9decf327af7d7d20a927832977297ac288aef0e554",
+  "2026-12-04-cover-story": "2e1bf26d708ab40c012c563b9247f72cb1e8a7851e14831324aa2274fa6d3065",
+  "2026-12-09-liberation-center-story": "79361ee2950409e2280edd0734e502dcd3655e80754dd0699dd649af7af6db1b"
  }
 }

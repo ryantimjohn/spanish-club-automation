@@ -36,6 +36,11 @@
    "sha256": "6e0e4a06a64e0d1fa242b8357536e95c41ff60c76af28e09e4f8f860385ef6a7",
    "approved": true
   },
+  "images/2026-12-09-liberation-center-45.jpg": {
+   "image": "facebook/images/2026-12-09-liberation-center-square.jpg",
+   "sha256": "d820a1bdc6e02ea0cf42d0a102637b7ebf39702c250dbef80bbb2005a3dcd2e1",
+   "approved": true
+  },
   "images/2026-12-09-online-45.jpg": {
    "image": "facebook/images/2026-12-09-online-square.jpg",
    "sha256": "f1a548beea3946742450c34363573ae4ddfc62abfebaf7ebcc0c34030fc1a19b",
@@ -231,6 +236,11 @@
   "images/2026-11-16-st-stephens-45.jpg": {
    "image": "meetup/images/2026-11-16-st-stephens.png",
    "sha256": "596d7835f2d820932b2e9f2b13dd4f3c4c503e196ac33795a8269383eb7d2ea7",
+   "approved": true
+  },
+  "images/2026-12-07-st-stephens-45.jpg": {
+   "image": "meetup/images/2026-12-07-st-stephens.png",
+   "sha256": "b321fd16887285dae240354c3988c374d1af5135454472a39086e25404234370",
    "approved": true
   }
  }
