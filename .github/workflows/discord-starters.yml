@@ -1,0 +1,72 @@
+# Posts the Spanish Club for Socialists "Pregunta de la semana" in Discord's #general-español every
+# Saturday at about 10 AM Eastern, through a webhook. See discord/starters.py.
+#
+# GitHub's schedule is in UTC and can run late or skip runs, so it runs every hour at :07 from
+# 14:07 to 23:07 UTC on Saturdays (about 9 AM to 6 PM Eastern in winter) and starters.py checks the
+# Eastern time itself: it posts on the first run at or after 10 AM. Each Saturday is posted once;
+# discord/starters-posted.json keeps the record. Nothing is posted until LIVE_FROM is set in
+# discord/starters.py. Results go to the "Discord log" issue, which emails the owner.
+
+name: Discord starters
+
+on:
+  schedule:
+    - cron: "7 14-23 * * 6"   # Saturdays, hourly, about 9 AM - 6 PM Eastern (10 AM - 7 PM in summer)
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options: [test, sample, check-webhook, post-due]
+        default: test
+      guide:
+        description: "sample: the guide number to show (1-52). Empty = the coming Saturday's."
+        required: false
+        default: ""
+      as_of:
+        description: "test or sample: pretend it's this Eastern date (YYYY-MM-DD). Empty = today."
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # save discord/starters-posted.json
+  issues: write     # comment on the "Discord log" issue, which emails the owner
+
+concurrency:
+  group: discord-starters
+  cancel-in-progress: false
+
+jobs:
+  starters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the logic
+        run: python -m unittest discord/test_starters.py
+
+      - name: Run
+        env:
+          LUMA_API_KEY: ${{ secrets.LUMA_API_KEY }}
+          DISCORD_GENERAL_ESPANOL_WEBHOOK: ${{ secrets.DISCORD_GENERAL_ESPANOL_WEBHOOK }}
+          DISCORD_SERVER_BOTS_WEBHOOK: ${{ secrets.DISCORD_SERVER_BOTS_WEBHOOK }}
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ inputs.action }}
+          GUIDE: ${{ inputs.guide }}
+          AS_OF: ${{ inputs.as_of }}
+        run: |
+          if [ "$EVENT" = "schedule" ] || [ "$ACTION" = "post-due" ]; then
+            python discord/starters.py run --live
+          elif [ "$ACTION" = "check-webhook" ]; then
+            python discord/starters.py check
+          elif [ "$ACTION" = "sample" ]; then
+            python discord/starters.py sample ${GUIDE:+--guide "$GUIDE"} ${AS_OF:+--as-of "$AS_OF"}
+          else
+            python discord/starters.py run ${AS_OF:+--as-of "${AS_OF}T10:05"}
+          fi

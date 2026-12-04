@@ -36,3 +36,38 @@ A comment on the **"Discord log"** issue after each post and for any problem. Gi
 
 ## To pause
 Actions → Discord → "…" → Disable workflow. Or set `LIVE_FROM = None` in `weekly.py`.
+
+# Discord conversation starter
+
+Every Saturday at about 10 AM Eastern, `discord/starters.py` posts one **"Pregunta de la semana"** in **#general-español**, through its own webhook:
+- **Which guide:** it reads the coming week's in-person events on Luma and takes the conversation guide linked on them. It matches on the guide's Google Doc ID, not on a week count, so an added or skipped night can't put the wrong starter out.
+- **What it posts:** the starter written for that guide in `discord/starters.json`: a link to the guide, one easy question with its English line, a harder follow-up ("Para ir más lejos") and three useful words.
+- **No post** before a week with no in-person night (breaks, Online-only weeks). It never takes a guide from an Online event.
+
+The 52 starters (one per guide, reused every year) were approved by the organizer on Dec 4, 2026. The review doc is https://claude.ai/artifact/6u3gk17eG9scWAj5ekZWc7. To change a starter, edit its line in `starters.json`. Every line except #43's question is taken from the guide itself.
+
+Discord is the club's own community, not social media, so the starter may link the guide (organizer, Dec 4, 2026). The Friday #announcements post still doesn't mention guides.
+
+## What keeps it safe
+- Nothing is posted until `LIVE_FROM` is set at the top of `starters.py`, and never before that Saturday.
+- It posts only through a webhook that belongs to #general-español (`CHANNEL_ID`, not secret).
+- Each Saturday is posted once. `discord/starters-posted.json` marks it "posting" before the message goes out, so a crash can't cause a double post.
+
+## Secrets
+- `DISCORD_GENERAL_ESPANOL_WEBHOOK`: the full webhook link for #general-español.
+- `DISCORD_SERVER_BOTS_WEBHOOK`: the test webhook in #server-bots, for samples.
+- `LUMA_API_KEY`.
+
+## Running it by hand (Actions → Discord starters → Run workflow)
+- `test`: shows the coming Saturday's post. Posts nothing. Put a date in `as_of` to see another Saturday's.
+- `sample`: posts a starter to #server-bots. Put a guide number (1–52) in `guide`, or leave it empty for the coming Saturday's.
+- `check-webhook`: checks the #general-español webhook without posting.
+- `post-due`: a real run now. It still posts only on a Saturday from 10 AM, and only once.
+
+## How you'll hear about it
+A comment on the **"Discord log"** issue after each post and for any problem:
+- **"next week's in-person night has no conversation guide link"**: add the guide to that Luma event.
+- **"no starter is written for the guide"**: a new guide was linked on Luma. Add its starter to `starters.json`.
+
+## To pause
+Actions → Discord starters → "…" → Disable workflow. Or set `LIVE_FROM = None` in `starters.py`.
