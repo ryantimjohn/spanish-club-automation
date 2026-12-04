@@ -41,7 +41,7 @@ Actions → Discord → "…" → Disable workflow. Or set `LIVE_FROM = None` in
 
 Every Saturday at about 10 AM Eastern, `discord/starters.py` posts one **"Pregunta de la semana"** in **#general-español**, through its own webhook:
 - **Which guide:** it reads the coming week's in-person events on Luma and takes the conversation guide linked on them. It matches on the guide's Google Doc ID, not on a week count, so an added or skipped night can't put the wrong starter out.
-- **What it posts:** the starter written for that guide in `discord/starters.json`: a link to the guide, one easy question with its English line, a harder follow-up ("Para ir más lejos") and three useful words.
+- **What it posts:** the starter written for that guide in `discord/starters.json`: one easy question with its English line, a harder follow-up ("Para ir más lejos"), three useful words, and a link to the guide at the bottom.
 - **No post** before a week with no in-person night (breaks, Online-only weeks). It never takes a guide from an Online event.
 
 The 52 starters (one per guide, reused every year) were approved by the organizer on Dec 4, 2026. The review doc is https://claude.ai/artifact/6u3gk17eG9scWAj5ekZWc7. To change a starter, edit its line in `starters.json`. Every line except #43's question is taken from the guide itself.

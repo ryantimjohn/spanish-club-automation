@@ -65,12 +65,12 @@ class Message(unittest.TestCase):
     def test_matches_the_approved_sample(self):
         s = load_starters()[INTERNACIONALISMO]
         self.assertEqual(message(s), "**Pregunta de la semana**\n"
-                         "Guía de la semana: [El Internacionalismo]"
-                         "(https://docs.google.com/document/d/1B9LqRp9Pb4GpLVbMjMV43bSmFBNz_VD5EHp5kg4_SSM/edit)\n\n"
                          "¿Qué significa \"solidaridad\" para ti?\n"
                          "*What does \"solidarity\" mean to you?*\n\n"
                          "Para ir más lejos: ¿Qué diferencia ves entre la caridad y la solidaridad?\n\n"
-                         "Palabras útiles: apoyar (to support) · la lucha (the struggle) · juntos/as/es (together)")
+                         "Palabras útiles: apoyar (to support) · la lucha (the struggle) · juntos/as/es (together)\n\n"
+                         "Guía de la semana: [El Internacionalismo]"
+                         "(https://docs.google.com/document/d/1B9LqRp9Pb4GpLVbMjMV43bSmFBNz_VD5EHp5kg4_SSM/edit)")
 
 
 class Data(unittest.TestCase):

@@ -5,8 +5,8 @@ Every Saturday from 10 AM Eastern (see .github/workflows/discord-starters.yml) t
 one "Pregunta de la semana" in #general-español through a Discord webhook. It reads the coming
 week's in-person events from Luma, takes the conversation guide linked on them, and posts the
 starter written for that guide (discord/starters.json, one per guide, approved by the organizer
-on Dec 4, 2026). The post links the guide, asks one easy question with its English line, adds a
-harder follow-up and three useful words.
+on Dec 4, 2026). The post asks one easy question with its English line, adds a harder follow-up
+and three useful words, and ends with a link to the guide.
 
 It posts nothing before a week with no in-person night (breaks, Online-only weeks), never takes a
 guide from an Online event, never posts the Zoom link and never pings anyone.
@@ -91,11 +91,11 @@ def week_guide(events, saturday):
 
 def message(starter):
     return (f"**Pregunta de la semana**\n"
-            f"Guía de la semana: [{starter['title']}](https://docs.google.com/document/d/{starter['doc_id']}/edit)\n\n"
             f"{starter['question']}\n"
             f"*{starter['english']}*\n\n"
             f"Para ir más lejos: {starter['more']}\n\n"
-            f"Palabras útiles: {starter['words']}")
+            f"Palabras útiles: {starter['words']}\n\n"
+            f"Guía de la semana: [{starter['title']}](https://docs.google.com/document/d/{starter['doc_id']}/edit)")
 
 
 def is_due(now, posted, live_from):
