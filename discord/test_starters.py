@@ -1,4 +1,6 @@
 """Tests for the Discord conversation starter. Run: python -m unittest -v discord/test_starters.py"""
+import contextlib
+import io
 import os
 import pathlib
 import sys
@@ -184,7 +186,8 @@ class LiveRun(unittest.TestCase):
         with mock.patch.dict(os.environ, env, clear=False):
             if not secret:
                 os.environ.pop(starters.WEBHOOK_SECRET, None)
-            return starters.run(True, f"2026-12-05T{hour:02d}:07")
+            with contextlib.redirect_stdout(io.StringIO()):   # keep the test log free of "LIVE at ..." lines
+                return starters.run(True, f"2026-12-05T{hour:02d}:07")
 
     def test_waits_quietly_until_the_secret_is_saved_then_posts_once(self):
         self.assertEqual(self.run_at(10, secret=False), 0)
