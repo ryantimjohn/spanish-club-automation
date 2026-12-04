@@ -24,7 +24,10 @@ Commands:
 
 Safety rules built in:
 - Nothing is posted until LIVE_FROM is set, and never before that date.
-- It only posts through a webhook that belongs to the #general-español channel (CHANNEL_ID).
+- It only posts through a webhook in the club's own Discord server that isn't the #announcements or
+  #server-bots one. After the first post it only ever posts to that same channel (kept in
+  starters-posted.json as "_channel_id"; CHANNEL_ID overrides it).
+- If the webhook secret isn't saved yet, it says so once and keeps trying every hour that day.
 - Each Saturday is posted once. starters-posted.json marks it "posting" (and is pushed) before the
   message goes out, so a crash can't cause a second post. A run that finds "posting" reports it.
 - Reports go to the "Discord log" issue, which GitHub emails to the owner. The webhook link and
@@ -38,7 +41,7 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # weekly.py sits next to this file
 import weekly  # noqa: E402
@@ -47,8 +50,10 @@ from weekly import NotSent, Problem, TZ, day, local, notify, safe  # noqa: E402
 # ---------- settings ----------
 POST_WEEKDAY = 5        # Saturday (Monday = 0).
 POST_HOUR = 10          # Eastern. Posts on the first run at or after this hour.
-LIVE_FROM = None        # The first Saturday to post. None = switched off.
-CHANNEL_ID = None       # The #general-español channel ID (not secret). The webhook must belong to it.
+LIVE_FROM = date(2026, 12, 5)  # First Saturday to post, with the organizer's OK on Dec 4, 2026. None = off.
+CHANNEL_ID = None       # The #general-español channel ID (not secret). None = the channel of the first post.
+GUILD_ID = "1567005705888866446"   # The club's Discord server (not secret).
+OTHER_CHANNELS = {"1568234951642452000": "#announcements", "1567012405077221486": "#server-bots"}
 WEBHOOK_SECRET = "DISCORD_GENERAL_ESPANOL_WEBHOOK"
 TEST_WEBHOOK_SECRET = "DISCORD_SERVER_BOTS_WEBHOOK"
 
@@ -99,14 +104,31 @@ def message(starter):
 
 
 def is_due(now, posted, live_from):
-    """Due on a Saturday from POST_HOUR, on or after live_from, and only once per Saturday."""
+    """Due on a Saturday from POST_HOUR, on or after live_from, and only once per Saturday.
+    A Saturday that is only "waiting" for the webhook secret is still due."""
     now = now.astimezone(TZ)
+    done = posted.get(now.date().isoformat(), {}).get("status", "") not in ("", "waiting")
     return (live_from is not None and now.weekday() == POST_WEEKDAY and now.hour >= POST_HOUR
-            and now.date() >= live_from and now.date().isoformat() not in posted)
+            and now.date() >= live_from and not done)
 
 
 def next_saturday(today):
     return today + timedelta(days=(POST_WEEKDAY - today.weekday()) % 7)
+
+
+def channel_problem(info, expected):
+    """Why this webhook must not be used, or None if it's fine. `expected` is the channel it has to
+    belong to (CHANNEL_ID, or the channel of the first post); before the first post it only has to be
+    in the club's server and not be the #announcements or #server-bots webhook."""
+    if expected:
+        if info["channel_id"] != str(expected):
+            return f"The webhook posts to channel {info['channel_id']}, not #general-español ({expected})"
+        return None
+    if info["guild_id"] != GUILD_ID:
+        return "The webhook isn't in the club's Discord server"
+    if info["channel_id"] in OTHER_CHANNELS:
+        return f"The webhook posts to {OTHER_CHANNELS[info['channel_id']]}, not #general-español"
+    return None
 
 
 # ---------- Luma ----------
@@ -159,13 +181,15 @@ def save_posted(posted, commit_message):
 
 # ---------- commands ----------
 
-def check_channel(url):
-    if CHANNEL_ID is None:
-        raise Problem("CHANNEL_ID isn't set in discord/starters.py, so nothing was posted.")
+def expected_channel(posted):
+    return CHANNEL_ID or posted.get("_channel_id")
+
+
+def check_channel(url, posted):
     info = weekly.webhook_info(url)
-    if info["channel_id"] != str(CHANNEL_ID):
-        raise Problem(f"The webhook posts to channel {info['channel_id']}, not #general-español "
-                      f"({CHANNEL_ID}), so nothing was posted.")
+    problem = channel_problem(info, expected_channel(posted))
+    if problem:
+        raise Problem(problem + ", so nothing was posted.")
     return info
 
 
@@ -219,8 +243,21 @@ def run(live, as_of=None):
                    f"linked on Luma (https://docs.google.com/document/d/{doc}/edit). Add it to discord/starters.json.")
         return 0
 
+    if IN_ACTIONS and not os.environ.get(WEBHOOK_SECRET, "").strip():
+        # The webhook isn't saved yet: say so once, then keep trying every hour today.
+        if posted.get(key, {}).get("status") != "waiting":
+            posted[key] = {"status": "waiting"}
+            save_posted(posted, f"Discord starter: waiting for the webhook secret ({key})")
+            notify(f"The conversation starter for {day(saturday)} (guide #{starter['guide']}) is ready, but the "
+                   f"{WEBHOOK_SECRET} secret isn't saved yet. Make a webhook in #general-español and save its "
+                   "link under that name (Settings → Secrets and variables → Actions). It then posts by itself "
+                   "within the hour, until about 6 PM Eastern today.")
+        else:
+            print("Still waiting for the webhook secret.")
+        return 0
+
     url = weekly.webhook(WEBHOOK_SECRET)
-    info = check_channel(url)
+    info = check_channel(url, posted)
     posted[key] = {"status": "posting", "guide": starter["guide"], "at": now.isoformat(timespec="minutes")}
     save_posted(posted, f"Discord starter: posting for {key}")
     try:
@@ -231,6 +268,7 @@ def run(live, as_of=None):
         raise Problem(f"{e} Nothing was posted; the next run today tries again.") from None
     posted[key] = {"status": "posted", "guide": starter["guide"], "message_id": message_id,
                    "at": now.isoformat(timespec="minutes")}
+    posted.setdefault("_channel_id", info["channel_id"])  # from now on, only ever post to this channel
     save_posted(posted, f"Discord starter: posted for {key}")
     link = f"https://discord.com/channels/{info['guild_id']}/{info['channel_id']}/{message_id}"
     notify(f"Posted the conversation starter in #general-español (guide #{starter['guide']}, "
@@ -242,12 +280,13 @@ def check():
     info = weekly.webhook_info(weekly.webhook(WEBHOOK_SECRET))
     print(f"The webhook works. Its name is \"{info['name']}\". It posts to channel {info['channel_id']} "
           f"in server {info['guild_id']}.")
-    if CHANNEL_ID is None:
-        print("CHANNEL_ID isn't set yet in discord/starters.py.")
-    elif info["channel_id"] == str(CHANNEL_ID):
-        print("That's #general-español, as expected.")
-    else:
-        raise Problem(f"That isn't #general-español ({CHANNEL_ID}).")
+    expected = expected_channel(load_posted())
+    problem = channel_problem(info, expected)
+    if problem:
+        raise Problem(problem + ".")
+    print("That's the channel the starters go to." if expected else
+          "It's in the club's server and isn't the #announcements or #server-bots webhook. "
+          "The first post goes to its channel, and later posts must use the same one.")
     return 0
 
 
@@ -264,7 +303,8 @@ def sample(guide=None, as_of=None):
             return 0
     url = weekly.webhook(TEST_WEBHOOK_SECRET)
     info = weekly.webhook_info(url)
-    if CHANNEL_ID is not None and info["channel_id"] == str(CHANNEL_ID):
+    expected = expected_channel(load_posted())
+    if expected and info["channel_id"] == str(expected):
         raise Problem("The test webhook points at #general-español. Use one in #server-bots.")
     weekly.send(url, message(starter))
     print(f"Sample for guide #{starter['guide']} sent to channel {info['channel_id']} (the test webhook).")

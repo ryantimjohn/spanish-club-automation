@@ -1,12 +1,15 @@
 """Tests for the Discord conversation starter. Run: python -m unittest -v discord/test_starters.py"""
+import os
 import pathlib
 import sys
 import unittest
 from datetime import date, datetime, timezone
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import starters  # noqa: E402
-from starters import TZ, guide_id, is_due, load_starters, message, next_saturday, week_guide  # noqa: E402
+from starters import (TZ, channel_problem, guide_id, is_due, load_starters, message, next_saturday,  # noqa: E402
+                      week_guide)
 
 INTERNACIONALISMO = "1B9LqRp9Pb4GpLVbMjMV43bSmFBNz_VD5EHp5kg4_SSM"
 ASILO = "14pe_J2ZhK_kuuQ597tK-TjmheVaVODyWY20yodLfA1E"
@@ -123,6 +126,96 @@ class Due(unittest.TestCase):
         self.assertEqual(next_saturday(date(2026, 12, 4)), date(2026, 12, 5))
         self.assertEqual(next_saturday(date(2026, 12, 5)), date(2026, 12, 5))
         self.assertEqual(next_saturday(date(2026, 12, 6)), date(2026, 12, 12))
+
+    def test_waiting_for_the_webhook_is_still_due(self):
+        self.assertTrue(is_due(datetime(2026, 12, 5, 13, 7, tzinfo=TZ),
+                               {"2026-12-05": {"status": "waiting"}}, date(2026, 12, 5)))
+
+    def test_the_channel_record_does_not_count_as_a_post(self):
+        self.assertTrue(is_due(datetime(2026, 12, 12, 10, 7, tzinfo=TZ),
+                               {"_channel_id": "111", "2026-12-05": {"status": "posted"}}, date(2026, 12, 5)))
+
+
+GENERAL = {"channel_id": "1570000000000000001", "guild_id": starters.GUILD_ID, "name": "weekly_post"}
+
+
+class Channel(unittest.TestCase):
+    def test_first_post_accepts_a_new_channel_in_the_clubs_server(self):
+        self.assertIsNone(channel_problem(GENERAL, None))
+
+    def test_first_post_refuses_the_other_two_webhooks(self):
+        for channel, name in starters.OTHER_CHANNELS.items():
+            self.assertIn(name, channel_problem(dict(GENERAL, channel_id=channel), None))
+
+    def test_first_post_refuses_another_server(self):
+        self.assertIn("server", channel_problem(dict(GENERAL, guild_id="999"), None))
+
+    def test_later_posts_must_use_the_same_channel(self):
+        self.assertIsNone(channel_problem(GENERAL, GENERAL["channel_id"]))
+        self.assertIn("not #general-español", channel_problem(dict(GENERAL, channel_id="1570000000000000002"),
+                                                                GENERAL["channel_id"]))
+
+
+class LiveRun(unittest.TestCase):
+    """The live run on Sat Dec 5, 2026, with Luma, Discord, GitHub and the record file replaced."""
+
+    def setUp(self):
+        self.posted = {}
+        self.notices = []
+        self.sent = []
+        starter = load_starters()[ASILO]
+        for target, value in (
+                ("IN_ACTIONS", True), ("LIVE_FROM", date(2026, 12, 5)), ("CHANNEL_ID", None),
+                ("load_posted", lambda: self.posted), ("save_posted", lambda posted, msg: None),
+                ("notify", self.notices.append), ("pick", lambda saturday: ("guide", starter, ASILO))):
+            p = mock.patch.object(starters, target, value)
+            p.start()
+            self.addCleanup(p.stop)
+        for target, value in (("webhook", lambda name: "https://discord.com/api/webhooks/1/x"),
+                              ("webhook_info", lambda url: dict(self.info)),
+                              ("send", lambda url, text: self.sent.append(text) or "999")):
+            p = mock.patch.object(starters.weekly, target, value)
+            p.start()
+            self.addCleanup(p.stop)
+        self.info = dict(GENERAL)
+
+    def run_at(self, hour, secret):
+        env = {starters.WEBHOOK_SECRET: "set"} if secret else {}
+        with mock.patch.dict(os.environ, env, clear=False):
+            if not secret:
+                os.environ.pop(starters.WEBHOOK_SECRET, None)
+            return starters.run(True, f"2026-12-05T{hour:02d}:07")
+
+    def test_waits_quietly_until_the_secret_is_saved_then_posts_once(self):
+        self.assertEqual(self.run_at(10, secret=False), 0)
+        self.assertEqual(self.run_at(11, secret=False), 0)
+        self.assertEqual(self.posted["2026-12-05"]["status"], "waiting")
+        self.assertEqual(len(self.notices), 1)          # one notice, not one per hour
+        self.assertIn("isn't saved yet", self.notices[0])
+        self.assertEqual(self.sent, [])
+
+        self.assertEqual(self.run_at(12, secret=True), 0)
+        self.assertEqual(len(self.sent), 1)
+        self.assertTrue(self.sent[0].startswith("**Pregunta de la semana**\n¿Qué lugar es seguro para ti?"))
+        self.assertEqual(self.posted["2026-12-05"]["status"], "posted")
+        self.assertEqual(self.posted["_channel_id"], GENERAL["channel_id"])
+        self.assertIn("Posted the conversation starter", self.notices[-1])
+
+        self.assertEqual(self.run_at(13, secret=True), 0)   # later runs that day do nothing
+        self.assertEqual(len(self.sent), 1)
+
+    def test_refuses_the_announcements_webhook(self):
+        self.info["channel_id"] = "1568234951642452000"
+        with self.assertRaises(starters.Problem):
+            self.run_at(10, secret=True)
+        self.assertEqual(self.sent, [])
+        self.assertNotIn("2026-12-05", self.posted)
+
+    def test_refuses_a_different_channel_after_the_first_post(self):
+        self.posted["_channel_id"] = "1570000000000000009"
+        with self.assertRaises(starters.Problem):
+            self.run_at(10, secret=True)
+        self.assertEqual(self.sent, [])
 
 
 if __name__ == "__main__":

@@ -50,8 +50,11 @@ Discord is the club's own community, not social media, so the starter may link t
 
 ## What keeps it safe
 - Nothing is posted until `LIVE_FROM` is set at the top of `starters.py`, and never before that Saturday.
-- It posts only through a webhook that belongs to #general-español (`CHANNEL_ID`, not secret).
+- It posts only through a webhook in the club's own Discord server that isn't the #announcements or #server-bots one. After the first post it only ever posts to that same channel (kept as `_channel_id` in `discord/starters-posted.json`; `CHANNEL_ID` in `starters.py` overrides it).
+- If the webhook secret isn't saved yet, it says so once on the "Discord log" issue and keeps trying every hour that day.
 - Each Saturday is posted once. `discord/starters-posted.json` marks it "posting" before the message goes out, so a crash can't cause a double post.
+
+**Live from Sat Dec 5, 2026**, with the organizer's OK on Dec 4 after two samples in #server-bots.
 
 ## Secrets
 - `DISCORD_GENERAL_ESPANOL_WEBHOOK`: the full webhook link for #general-español.
