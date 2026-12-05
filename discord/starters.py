@@ -51,7 +51,10 @@ from weekly import NotSent, Problem, TZ, day, local, notify, safe  # noqa: E402
 POST_WEEKDAY = 5        # Saturday (Monday = 0).
 POST_HOUR = 10          # Eastern. Posts on the first run at or after this hour.
 LIVE_FROM = date(2026, 12, 5)  # First Saturday to post, with the organizer's OK on Dec 4, 2026. None = off.
-CHANNEL_ID = None       # The #general-español channel ID (not secret). None = the channel of the first post.
+# One-off changes: {the usual Saturday: the day its starter goes out instead}. It doesn't post on that
+# Saturday. The workflow needs a schedule line for the other day too.
+MOVED = {date(2026, 12, 5): date(2026, 12, 6)}  # The first starter goes out on Sunday (organizer, Dec 5, 2026).
+CHANNEL_ID = None      # The #general-español channel ID (not secret). None = the channel of the first post.
 GUILD_ID = "1567005705888866446"   # The club's Discord server (not secret).
 OTHER_CHANNELS = {"1568234951642452000": "#announcements", "1567012405077221486": "#server-bots"}
 WEBHOOK_SECRET = "DISCORD_GENERAL_ESPANOL_WEBHOOK"
@@ -103,13 +106,27 @@ def message(starter):
             f"Guía de la semana: [{starter['title']}](https://docs.google.com/document/d/{starter['doc_id']}/edit)")
 
 
-def is_due(now, posted, live_from):
-    """Due on a Saturday from POST_HOUR, on or after live_from, and only once per Saturday.
+def post_saturday(today, moved=None):
+    """The Saturday whose starter goes out on `today`, or None if today isn't a posting day.
+    Normally that's today when it's a Saturday; `moved` (default MOVED) sends one Saturday's
+    starter out on another day instead."""
+    moved = MOVED if moved is None else moved
+    for saturday, other_day in moved.items():
+        if other_day == today:
+            return saturday
+    if today.weekday() == POST_WEEKDAY and today not in moved:
+        return today
+    return None
+
+
+def is_due(now, posted, live_from, moved=None):
+    """Due on a posting day from POST_HOUR, on or after live_from, and only once per Saturday.
     A Saturday that is only "waiting" for the webhook secret is still due."""
     now = now.astimezone(TZ)
-    done = posted.get(now.date().isoformat(), {}).get("status", "") not in ("", "waiting")
-    return (live_from is not None and now.weekday() == POST_WEEKDAY and now.hour >= POST_HOUR
-            and now.date() >= live_from and not done)
+    saturday = post_saturday(now.date(), moved)
+    if live_from is None or saturday is None or saturday < live_from or now.hour < POST_HOUR:
+        return False
+    return posted.get(saturday.isoformat(), {}).get("status", "") in ("", "waiting")
 
 
 def next_saturday(today):
@@ -209,19 +226,19 @@ def run(live, as_of=None):
         if LIVE_FROM is None:
             print("Not switched on yet (LIVE_FROM isn't set), so nothing was done.")
             return 0
-        today = now.date().isoformat()
-        if posted.get(today, {}).get("status") == "posting":
-            posted[today]["status"] = "unknown"
-            save_posted(posted, f"Discord starter: post for {today} interrupted")
-            notify(f"PROBLEM: the conversation starter for Sat {today} was interrupted and may or may not have "
+        saturday = post_saturday(now.date())
+        week = saturday.isoformat() if saturday else None
+        if week and posted.get(week, {}).get("status") == "posting":
+            posted[week]["status"] = "unknown"
+            save_posted(posted, f"Discord starter: post for {week} interrupted")
+            notify(f"PROBLEM: the conversation starter for Sat {week} was interrupted and may or may not have "
                    "gone out. Check #general-español. It won't be retried, to avoid a double post.")
             return 1
         if not is_due(now, posted, LIVE_FROM):
             print(f"Nothing due at {now:%a %Y-%m-%d %H:%M} Eastern.")
             return 0
-        saturday = now.date()
     else:
-        saturday = next_saturday(now.date())
+        saturday = post_saturday(now.date()) or next_saturday(now.date())
     print(f"{'LIVE' if live else 'DRY RUN'} at {now:%a %Y-%m-%d %H:%M} Eastern, for the post on {day(saturday)}")
 
     what, starter, doc = pick(saturday)

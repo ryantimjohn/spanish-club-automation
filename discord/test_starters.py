@@ -5,13 +5,13 @@ import os
 import pathlib
 import sys
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import starters  # noqa: E402
 from starters import (TZ, channel_problem, guide_id, is_due, load_starters, message, next_saturday,  # noqa: E402
-                      week_guide)
+                      post_saturday, week_guide)
 
 INTERNACIONALISMO = "1B9LqRp9Pb4GpLVbMjMV43bSmFBNz_VD5EHp5kg4_SSM"
 ASILO = "14pe_J2ZhK_kuuQ597tK-TjmheVaVODyWY20yodLfA1E"
@@ -107,22 +107,24 @@ class Data(unittest.TestCase):
 
 
 class Due(unittest.TestCase):
+    """The usual schedule, with no one-off changes (moved={})."""
+
     def test_due_only_on_saturday_from_10(self):
         live = date(2026, 12, 5)
-        self.assertTrue(is_due(datetime(2026, 12, 5, 10, 7, tzinfo=TZ), {}, live))
-        self.assertTrue(is_due(datetime(2026, 12, 5, 16, 7, tzinfo=TZ), {}, live))
-        self.assertFalse(is_due(datetime(2026, 12, 5, 9, 7, tzinfo=TZ), {}, live))
-        self.assertFalse(is_due(datetime(2026, 12, 4, 10, 7, tzinfo=TZ), {}, live))
-        self.assertFalse(is_due(datetime(2026, 12, 6, 10, 7, tzinfo=TZ), {}, live))
+        self.assertTrue(is_due(datetime(2026, 12, 5, 10, 7, tzinfo=TZ), {}, live, {}))
+        self.assertTrue(is_due(datetime(2026, 12, 5, 16, 7, tzinfo=TZ), {}, live, {}))
+        self.assertFalse(is_due(datetime(2026, 12, 5, 9, 7, tzinfo=TZ), {}, live, {}))
+        self.assertFalse(is_due(datetime(2026, 12, 4, 10, 7, tzinfo=TZ), {}, live, {}))
+        self.assertFalse(is_due(datetime(2026, 12, 6, 10, 7, tzinfo=TZ), {}, live, {}))
 
     def test_not_before_live_from_or_when_off(self):
-        self.assertFalse(is_due(datetime(2026, 12, 5, 10, 7, tzinfo=TZ), {}, date(2026, 12, 12)))
-        self.assertFalse(is_due(datetime(2026, 12, 5, 10, 7, tzinfo=TZ), {}, None))
+        self.assertFalse(is_due(datetime(2026, 12, 5, 10, 7, tzinfo=TZ), {}, date(2026, 12, 12), {}))
+        self.assertFalse(is_due(datetime(2026, 12, 5, 10, 7, tzinfo=TZ), {}, None, {}))
 
     def test_never_twice(self):
         for status in ("posted", "posting", "skipped", "unknown"):
             self.assertFalse(is_due(datetime(2026, 12, 5, 11, 7, tzinfo=TZ),
-                                    {"2026-12-05": {"status": status}}, date(2026, 12, 5)))
+                                    {"2026-12-05": {"status": status}}, date(2026, 12, 5), {}))
 
     def test_next_saturday(self):
         self.assertEqual(next_saturday(date(2026, 12, 4)), date(2026, 12, 5))
@@ -131,11 +133,44 @@ class Due(unittest.TestCase):
 
     def test_waiting_for_the_webhook_is_still_due(self):
         self.assertTrue(is_due(datetime(2026, 12, 5, 13, 7, tzinfo=TZ),
-                               {"2026-12-05": {"status": "waiting"}}, date(2026, 12, 5)))
+                               {"2026-12-05": {"status": "waiting"}}, date(2026, 12, 5), {}))
 
     def test_the_channel_record_does_not_count_as_a_post(self):
         self.assertTrue(is_due(datetime(2026, 12, 12, 10, 7, tzinfo=TZ),
-                               {"_channel_id": "111", "2026-12-05": {"status": "posted"}}, date(2026, 12, 5)))
+                               {"_channel_id": "111", "2026-12-05": {"status": "posted"}}, date(2026, 12, 5), {}))
+
+
+class Moved(unittest.TestCase):
+    """A one-off change: the Sat Dec 5 starter goes out on Sun Dec 6 instead."""
+    MOVED = {date(2026, 12, 5): date(2026, 12, 6)}
+    LIVE = date(2026, 12, 5)
+
+    def test_posting_day(self):
+        self.assertIsNone(post_saturday(date(2026, 12, 5), self.MOVED))
+        self.assertEqual(post_saturday(date(2026, 12, 6), self.MOVED), date(2026, 12, 5))
+        self.assertEqual(post_saturday(date(2026, 12, 12), self.MOVED), date(2026, 12, 12))
+        self.assertIsNone(post_saturday(date(2026, 12, 13), self.MOVED))
+
+    def test_not_due_on_the_saturday_it_moved_from(self):
+        self.assertFalse(is_due(datetime(2026, 12, 5, 19, 7, tzinfo=TZ),
+                                {"2026-12-05": {"status": "waiting"}}, self.LIVE, self.MOVED))
+
+    def test_due_on_the_sunday_from_10_and_only_once(self):
+        waiting = {"2026-12-05": {"status": "waiting"}}
+        self.assertFalse(is_due(datetime(2026, 12, 6, 9, 7, tzinfo=TZ), waiting, self.LIVE, self.MOVED))
+        self.assertTrue(is_due(datetime(2026, 12, 6, 10, 7, tzinfo=TZ), waiting, self.LIVE, self.MOVED))
+        self.assertTrue(is_due(datetime(2026, 12, 6, 10, 7, tzinfo=TZ), {}, self.LIVE, self.MOVED))
+        self.assertFalse(is_due(datetime(2026, 12, 6, 11, 7, tzinfo=TZ),
+                                {"2026-12-05": {"status": "posted"}}, self.LIVE, self.MOVED))
+
+    def test_the_next_saturday_is_back_to_normal(self):
+        self.assertTrue(is_due(datetime(2026, 12, 12, 10, 7, tzinfo=TZ),
+                               {"2026-12-05": {"status": "posted"}}, self.LIVE, self.MOVED))
+
+    def test_the_real_setting_only_moves_whole_days_forward_in_the_same_week(self):
+        for saturday, other_day in starters.MOVED.items():
+            self.assertEqual(saturday.weekday(), 5)
+            self.assertTrue(saturday < other_day <= saturday + timedelta(days=1), "it must stay before Monday")
 
 
 GENERAL = {"channel_id": "1570000000000000001", "guild_id": starters.GUILD_ID, "name": "weekly_post"}
@@ -165,11 +200,13 @@ class LiveRun(unittest.TestCase):
         self.posted = {}
         self.notices = []
         self.sent = []
+        self.picked = []
         starter = load_starters()[ASILO]
         for target, value in (
-                ("IN_ACTIONS", True), ("LIVE_FROM", date(2026, 12, 5)), ("CHANNEL_ID", None),
+                ("IN_ACTIONS", True), ("LIVE_FROM", date(2026, 12, 5)), ("CHANNEL_ID", None), ("MOVED", {}),
                 ("load_posted", lambda: self.posted), ("save_posted", lambda posted, msg: None),
-                ("notify", self.notices.append), ("pick", lambda saturday: ("guide", starter, ASILO))):
+                ("notify", self.notices.append),
+                ("pick", lambda saturday: self.picked.append(saturday) or ("guide", starter, ASILO))):
             p = mock.patch.object(starters, target, value)
             p.start()
             self.addCleanup(p.stop)
@@ -181,13 +218,30 @@ class LiveRun(unittest.TestCase):
             self.addCleanup(p.stop)
         self.info = dict(GENERAL)
 
-    def run_at(self, hour, secret):
+    def run_at(self, hour, secret, day="2026-12-05"):
         env = {starters.WEBHOOK_SECRET: "set"} if secret else {}
         with mock.patch.dict(os.environ, env, clear=False):
             if not secret:
                 os.environ.pop(starters.WEBHOOK_SECRET, None)
             with contextlib.redirect_stdout(io.StringIO()):   # keep the test log free of "LIVE at ..." lines
-                return starters.run(True, f"2026-12-05T{hour:02d}:07")
+                return starters.run(True, f"{day}T{hour:02d}:07")
+
+    def test_moved_starter_posts_on_sunday_for_the_same_week(self):
+        """What really happened: no webhook on Sat Dec 5, so its starter was moved to Sun Dec 6."""
+        with mock.patch.object(starters, "MOVED", {date(2026, 12, 5): date(2026, 12, 6)}):
+            self.posted["2026-12-05"] = {"status": "waiting"}       # left by Saturday's run
+            self.assertEqual(self.run_at(19, secret=True), 0)        # Saturday evening: the secret is saved
+            self.assertEqual(self.run_at(9, secret=True, day="2026-12-06"), 0)
+            self.assertEqual(self.sent, [])
+            self.assertEqual(self.run_at(10, secret=True, day="2026-12-06"), 0)
+            self.assertEqual(len(self.sent), 1)
+            self.assertEqual(self.picked, [date(2026, 12, 5)])       # the week of Mon Dec 7, as on Saturday
+            self.assertEqual(self.posted["2026-12-05"]["status"], "posted")
+            self.assertEqual(self.run_at(11, secret=True, day="2026-12-06"), 0)
+            self.assertEqual(len(self.sent), 1)
+            self.assertEqual(self.run_at(10, secret=True, day="2026-12-12"), 0)   # next Saturday as usual
+            self.assertEqual(self.picked, [date(2026, 12, 5), date(2026, 12, 12)])
+            self.assertEqual(len(self.sent), 2)
 
     def test_waits_quietly_until_the_secret_is_saved_then_posts_once(self):
         self.assertEqual(self.run_at(10, secret=False), 0)

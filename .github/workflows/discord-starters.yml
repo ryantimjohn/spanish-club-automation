@@ -12,6 +12,7 @@ name: Discord starters
 on:
   schedule:
     - cron: "7 14-23 * * 6"   # Saturdays, hourly, about 9 AM - 6 PM Eastern (10 AM - 7 PM in summer)
+    - cron: "7 14-23 6 12 *"  # One-off: Sun Dec 6, 2026, when the first starter goes out (MOVED in starters.py)
   workflow_dispatch:
     inputs:
       action:
