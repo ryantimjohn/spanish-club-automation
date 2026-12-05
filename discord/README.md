@@ -56,6 +56,11 @@ Discord is the club's own community, not social media, so the starter may link t
 
 **Live from Sat Dec 5, 2026**, with the organizer's OK on Dec 4 after two samples in #server-bots.
 
+## Moving one week's post to another day
+`MOVED` at the top of `starters.py` lists one-off changes: `{the usual Saturday: the day its starter goes out instead}`. Nothing is posted on that Saturday. The other day's post is still for the same week and is recorded under the Saturday's date. The workflow only runs on Saturdays, so the other day also needs its own schedule line in `.github/workflows/discord-starters.yml`.
+
+The first starter was moved this way: the webhook wasn't saved on Sat Dec 5, 2026, so it goes out on **Sun Dec 6, 2026** at 10 AM (organizer, Dec 5). Saturdays are unchanged from Dec 12. The Dec 6 entry in `MOVED` and the Dec 6 schedule line do nothing after that day and can be removed.
+
 ## Secrets
 - `DISCORD_GENERAL_ESPANOL_WEBHOOK`: the full webhook link for #general-español.
 - `DISCORD_SERVER_BOTS_WEBHOOK`: the test webhook in #server-bots, for samples.
@@ -65,7 +70,7 @@ Discord is the club's own community, not social media, so the starter may link t
 - `test`: shows the coming Saturday's post. Posts nothing. Put a date in `as_of` to see another Saturday's.
 - `sample`: posts a starter to #server-bots. Put a guide number (1–52) in `guide`, or leave it empty for the coming Saturday's.
 - `check-webhook`: checks the #general-español webhook without posting.
-- `post-due`: a real run now. It still posts only on a Saturday from 10 AM, and only once.
+- `post-due`: a real run now. It still posts only on a Saturday (or a day listed in `MOVED`) from 10 AM, and only once.
 
 ## How you'll hear about it
 A comment on the **"Discord log"** issue after each post and for any problem:
