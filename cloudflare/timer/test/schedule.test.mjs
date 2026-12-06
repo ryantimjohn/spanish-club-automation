@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { dueAt, eastern, SCHEDULE } from "../src/index.js";
+import { dueAt, eastern, easternDate, SCHEDULE } from "../src/index.js";
 
 const names = (d) => dueAt(new Date(d)).map((j) => `${j.workflow} ${j.action}`);
 
@@ -35,6 +35,24 @@ test("the check-in at 9:37 AM, 11:37 AM and 1:37 PM", () => {
   assert.deepEqual(names("2026-11-24T16:37:00Z"), ["checkin.yml check"]);
   assert.deepEqual(names("2026-11-24T18:37:00Z"), ["checkin.yml check"]);
   assert.deepEqual(names("2026-07-07T13:37:00Z"), ["checkin.yml check"]); // Tue 9:37 AM, summer
+});
+
+test("Discord starters on Saturdays at 10:07, 12:07 and 3:07 PM", () => {
+  const starters = (d) => names(d).filter((n) => n.startsWith("discord-starters.yml"));
+  assert.deepEqual(starters("2026-12-12T15:07:00Z"), ["discord-starters.yml post-due"]); // Sat 10:07 AM
+  assert.deepEqual(starters("2026-12-12T17:07:00Z"), ["discord-starters.yml post-due"]);
+  assert.deepEqual(starters("2026-12-12T20:07:00Z"), ["discord-starters.yml post-due"]);
+  assert.deepEqual(starters("2026-12-12T14:07:00Z"), []); // 9:07 AM, before the 10 AM post
+  assert.deepEqual(starters("2026-12-11T15:07:00Z"), []); // Friday
+});
+
+test("a one-off date: this week's starter on Sun Dec 6 at 10:07 and 12:07", () => {
+  const starters = (d) => names(d).filter((n) => n.startsWith("discord-starters.yml"));
+  assert.deepEqual(starters("2026-12-06T15:07:00Z"), ["discord-starters.yml post-due"]); // Sun 10:07 AM
+  assert.deepEqual(starters("2026-12-06T17:07:00Z"), ["discord-starters.yml post-due"]); // Sun 12:07 PM
+  assert.deepEqual(starters("2026-12-06T20:07:00Z"), []); // 3:07 PM isn't in the one-off
+  assert.deepEqual(starters("2026-12-13T15:07:00Z"), []); // other Sundays: nothing
+  assert.equal(easternDate(new Date("2026-12-07T04:30:00Z")), "2026-12-06"); // 11:30 PM Eastern, Sunday
 });
 
 test("nothing overnight or in the early evening", () => {

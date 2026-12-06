@@ -4,7 +4,7 @@ import importlib.util
 import io
 import pathlib
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 _spec = importlib.util.spec_from_file_location("check_runs", pathlib.Path(__file__).resolve().parent / "check_runs.py")
 cr = importlib.util.module_from_spec(_spec)
@@ -41,8 +41,8 @@ class Schedule(unittest.TestCase):
         files = {p.name for p in cr.WORKFLOWS.glob("*.yml") if cr.crons(p)}
         self.assertEqual(files, {j.file for j in cr.JOBS})
         for j in cr.JOBS:
-            on_days = [d for d in range(7) if d in j.days]
-            day = THU if 3 in on_days else FRI
+            week = [date(2026, 11, 9) + timedelta(days=i) for i in range(7)]  # Mon Nov 9 to Sun Nov 15
+            day = next(d for d in week if d.weekday() in j.days)
             slots = cr.expected(j, day)
             self.assertTrue(any(datetime.combine(day, j.start, cr.TZ) <= s <= datetime.combine(day, j.deadline, cr.TZ)
                                 for s in slots), f"{j.name} has no scheduled time inside its window")
@@ -191,6 +191,15 @@ class JudgeWithTimer(unittest.TestCase):
         self.assertEqual(hhmm(cr.timer_slots(JOB["Check-in"], sun)), ["09:37", "11:37", "13:37"])
         runs = [run("2026-11-29T14:37:49Z", event="workflow_dispatch")]
         self.assertEqual(cr.judge(JOB["Check-in"], runs, sun, datetime(2026, 11, 29, 10, 0, tzinfo=cr.TZ))[0], "OK")
+
+    def test_discord_starters_on_saturdays(self):
+        job = JOB["Discord starters"]
+        sat = date(2026, 12, 12)
+        self.assertEqual(hhmm(cr.timer_slots(job, sat)), ["10:07", "12:07", "15:07"])
+        self.assertEqual(cr.timer_slots(job, date(2026, 12, 6)), [])  # the one-off Sunday isn't judged
+        runs = [run("2026-12-12T15:07:49Z", event="workflow_dispatch")]
+        self.assertEqual(cr.judge(job, runs, sat, datetime(2026, 12, 12, 11, 0, tzinfo=cr.TZ))[0], "OK")
+        self.assertEqual(cr.judge(job, [], date(2026, 12, 5), datetime(2026, 12, 5, 18, 0, tzinfo=cr.TZ))[0], "OFF")
 
     def test_which_statuses_need_a_look(self):
         for s in ("OK", "RUNNING", "WAITING", "OFF"):

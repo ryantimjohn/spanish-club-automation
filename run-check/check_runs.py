@@ -64,6 +64,10 @@ JOBS = [
     Job("Discord", "discord.yml", frozenset({4}), time(9), time(12),
         "posts next week's events in Discord on Fridays; posts on the first run at or after 9 AM, and runs go on "
         "hourly until about 6 PM"),
+    Job("Discord starters", "discord-starters.yml", frozenset({5}), time(10), time(12),
+        "posts the Saturday \"Pregunta de la semana\" in Discord's #general-espanol; posts on the first run at or "
+        "after 10 AM, once a week. One-off dates (such as Sun Dec 6, 2026) aren't judged here",
+        since=date(2026, 12, 12)),  # the first Saturday it posts (Dec 5's moved to Sun Dec 6)
     Job("Check-in", "checkin.yml", DAILY, time(9, 30), time(12),
         "is the daily check-in (run-check/catch_up.py), on GitHub since Nov 28, 2026: it checks what went out, starts "
         "any job that missed, and from 1 PM comments a summary on the Daily check-in issue, which GitHub emails",
