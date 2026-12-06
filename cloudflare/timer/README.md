@@ -10,6 +10,9 @@ GitHub's own schedule ran hours late, or not at all, on Nov 11 to 13, 2026. A jo
 | Eventbrite (`sync-now`) | 10:37 AM |
 | Meetup (`sync-now`) | 10:37 AM (live since Nov 17, 2026) |
 | Check-in (`check`) | 9:37 AM, 11:37 AM, 1:37 PM (since Nov 28, 2026) |
+| Discord starters (`post-due`) | Saturdays 10:07 AM, 12:07 PM, 3:07 PM (since Dec 5, 2026); once on Sun Dec 6, 2026 at 10:07 AM and 12:07 PM |
+
+A job can run on weekdays (`days`) or, for a one-off, only on Eastern dates (`dates: ["2026-12-06"]`).
 
 There are three backups:
 - **GitHub's own schedules** still run, late. The extra runs are harmless, and Eventbrite and Meetup skip once that day's sync has run.
