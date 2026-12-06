@@ -50,7 +50,7 @@ Discord is the club's own community, not social media, so the starter may link t
 
 ## What keeps it safe
 - Nothing is posted until `LIVE_FROM` is set at the top of `starters.py`, and never before that Saturday.
-- It posts only through a webhook in the club's own Discord server that isn't the #announcements or #server-bots one. After the first post it only ever posts to that same channel (kept as `_channel_id` in `discord/starters-posted.json`; `CHANNEL_ID` in `starters.py` overrides it).
+- It posts only through a webhook in the club's own Discord server that isn't the #announcements or #server-bots one. Since Dec 5, 2026 it is locked to one channel: `CHANNEL_ID` in `starters.py` (not secret), taken from the saved webhook with `check-webhook`. If the webhook is ever replaced with one in another channel, nothing is posted and the "Discord log" issue says so. (With `CHANNEL_ID = None` it would lock to the channel of the first post, kept as `_channel_id` in `discord/starters-posted.json`.)
 - If the webhook secret isn't saved yet, it says so once on the "Discord log" issue and keeps trying every hour that day.
 - Each Saturday is posted once. `discord/starters-posted.json` marks it "posting" before the message goes out, so a crash can't cause a double post.
 

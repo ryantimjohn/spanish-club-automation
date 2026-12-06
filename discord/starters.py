@@ -54,7 +54,7 @@ LIVE_FROM = date(2026, 12, 5)  # First Saturday to post, with the organizer's OK
 # One-off changes: {the usual Saturday: the day its starter goes out instead}. It doesn't post on that
 # Saturday. The workflow needs a schedule line for the other day too.
 MOVED = {date(2026, 12, 5): date(2026, 12, 6)}  # The first starter goes out on Sunday (organizer, Dec 5, 2026).
-CHANNEL_ID = None      # The #general-español channel ID (not secret). None = the channel of the first post.
+CHANNEL_ID = "1567008709018779678"  # The channel of the DISCORD_GENERAL_ESPANOL_WEBHOOK (not secret; set Dec 5, 2026). None = the channel of the first post.
 GUILD_ID = "1567005705888866446"   # The club's Discord server (not secret).
 OTHER_CHANNELS = {"1568234951642452000": "#announcements", "1567012405077221486": "#server-bots"}
 WEBHOOK_SECRET = "DISCORD_GENERAL_ESPANOL_WEBHOOK"
