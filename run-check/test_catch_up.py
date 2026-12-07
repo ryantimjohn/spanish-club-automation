@@ -164,35 +164,82 @@ def started(utc):
 
 
 class TimerDown(unittest.TestCase):
-    """The check-in runs on GitHub, started by the timer, so it says so when the timer seems to have stopped."""
+    """The check-in runs on GitHub, started by the timer, so it says so when the timer seems to have stopped.
+    It runs a minute after its own timer times (9:37, 11:37, 1:37), so these check at 9:38 and 1:38."""
 
     def at(self, hour, minute):
         return datetime(2026, 11, 26, hour, minute, tzinfo=TZ)
 
     def test_timer_working(self):
-        self.assertEqual(cu.timer_problem(self.at(9, 45), [started("2026-11-26T14:07:49Z")], CR), [])
+        runs = {"instagram.yml": [started("2026-11-26T14:07:49Z")]}
+        self.assertEqual(cu.timer_problem(self.at(9, 38), runs, CR), [])
 
     def test_nothing_due_yet(self):
-        self.assertEqual(cu.timer_problem(self.at(8, 0), [], CR), [])
+        self.assertEqual(cu.timer_problem(self.at(8, 0), {}, CR), [])
 
     def test_no_start_today(self):
-        needs = cu.timer_problem(self.at(9, 45), [], CR)
+        needs = cu.timer_problem(self.at(9, 38), {}, CR)
         self.assertEqual(len(needs), 1)
         self.assertIn("Cloudflare timer", needs[0])
-        self.assertIn("9:07 AM", needs[0])
+        self.assertIn("8:07 AM or 9:07 AM", needs[0])
         self.assertIn("spanish-club-timer", needs[0])
 
     def test_stopped_after_the_morning(self):
-        runs = [started("2026-11-26T13:07:49Z"), started("2026-11-26T14:07:49Z")]  # 8:07 and 9:07 only
-        self.assertEqual(len(cu.timer_problem(self.at(13, 45), runs, CR)), 1)
+        runs = {"instagram.yml": [started("2026-11-26T13:07:49Z"), started("2026-11-26T14:07:49Z")]}  # 8:07, 9:07
+        self.assertEqual(len(cu.timer_problem(self.at(13, 38), runs, CR)), 1)
 
     def test_one_missed_start_is_not_enough(self):
-        runs = [started("2026-11-26T17:07:49Z")]  # 12:07 ran, 1:07 didn't
-        self.assertEqual(cu.timer_problem(self.at(13, 45), runs, CR), [])
+        runs = {"instagram.yml": [started("2026-11-26T17:07:49Z")]}  # 12:07 ran, 1:07 didn't
+        self.assertEqual(cu.timer_problem(self.at(13, 38), runs, CR), [])
 
     def test_a_hand_start_is_not_the_timer(self):
-        runs = [started("2026-11-26T14:20:00Z")]  # 9:20 AM, by hand
-        self.assertEqual(len(cu.timer_problem(self.at(9, 45), runs, CR)), 1)
+        runs = {"instagram.yml": [started("2026-11-26T14:20:00Z")]}  # 9:20 AM, by hand
+        self.assertEqual(len(cu.timer_problem(self.at(9, 38), runs, CR)), 1)
+
+    def test_another_jobs_start_counts(self):
+        runs = {"luma-invites.yml": [started("2026-11-26T17:07:49Z")]}  # Luma at 12:07; Instagram missed
+        self.assertEqual(cu.timer_problem(self.at(12, 38), runs, CR), [])
+
+
+MON7 = datetime(2026, 12, 7, tzinfo=TZ)
+IG_OFF = frozenset({"instagram.yml"})
+
+
+class InstagramPaused(unittest.TestCase):
+    """Instagram's workflow was turned off on Dec 7, 2026 while Meta reviewed the app."""
+
+    def at(self, hour, minute):
+        return MON7.replace(hour=hour, minute=minute)
+
+    def test_timer_check_uses_the_jobs_still_on(self):
+        runs = {"luma-invites.yml": [started("2026-12-07T15:07:49Z")],  # 10:07
+                "eventbrite.yml": [started("2026-12-07T15:37:49Z")]}    # 10:37
+        self.assertEqual(cu.timer_problem(self.at(11, 38), runs, CR, IG_OFF), [])
+
+    def test_timer_stopped_while_instagram_is_paused(self):
+        needs = cu.timer_problem(self.at(11, 38), {}, CR, IG_OFF)
+        self.assertEqual(len(needs), 1)
+        self.assertIn("10:07 AM or 10:37 AM", needs[0])  # not Instagram's 10:07 and 11:07
+
+    def test_no_alarm_at_9_37_while_instagram_is_paused(self):
+        # Before 9:37 AM only Instagram has timer times on a weekday, so there's nothing to look at yet.
+        self.assertEqual(cu.timer_problem(self.at(9, 38), {}, CR, IG_OFF), [])
+
+    def test_the_check_ins_own_start_counts(self):
+        runs = {"checkin.yml": [started("2026-12-07T16:37:49Z")]}  # 11:37; Luma's 12:07 missed
+        self.assertEqual(cu.timer_problem(self.at(13, 38), runs, CR, IG_OFF), [])
+
+    def test_paused_by_hand_is_one_line_and_no_alarm(self):
+        line, needs = cu.paused_note("Instagram", "instagram.yml", "disabled_manually")
+        self.assertEqual(line, "Instagram: paused. Its workflow is turned off on GitHub, so nothing posts to "
+                               "Instagram or Facebook.")
+        self.assertEqual(needs, [])
+
+    def test_turned_off_by_github_needs_you(self):
+        line, needs = cu.paused_note("Luma invites", "luma-invites.yml", "disabled_inactivity")
+        self.assertIn("doesn't run", line)
+        self.assertEqual(len(needs), 1)
+        self.assertIn("Enable workflow", needs[0])
 
 
 FRI20_0930 = datetime(2026, 11, 20, 9, 30, tzinfo=TZ)

@@ -22,6 +22,10 @@ It also reads the "Instagram log" and "Facebook log" issues. If Meta refused the
 (code 190, or the app deleted or not live) and nothing has posted since, it says so plainly, so the
 organizer knows to look at the Spanish Club Poster app.
 
+A job whose workflow is turned off on GitHub (paused by hand, such as Instagram from Dec 7, 2026 while
+Meta reviews the app) gets one plain "paused" line and is neither checked nor started, so a pause
+never raises alarms. The timer check then looks at the jobs that are still on.
+
 Exit code 0 means everything due went out (or is on its way), 1 means something needs the organizer,
 and 2 means it couldn't check.
 """
@@ -278,22 +282,54 @@ def meta_log_comments(now):
 
 # ---- the Cloudflare timer ----------------------------------------------------------------
 # The timer starts the jobs and this check-in. If it stops, GitHub's late backup schedule may still
-# start the check-in, so the check-in says so. Instagram has the most timer times (hourly from 8:07 AM),
-# so it's the one looked at: if its last two timer starts due by now both didn't happen, the timer
-# looks stopped. One missed start alone isn't reported.
+# start the check-in, so the check-in says so. It looks at the timer's last two start times due by now,
+# across every job that's on (a paused job's starts are refused, so they don't count): if no job got
+# its start at either time, the timer looks stopped. One missed start alone isn't reported.
 
-def timer_problem(now, runs, cr):
-    """A needs-you line if the timer looks stopped. runs: today's instagram.yml runs (gh run list);
-    cr: run-check/check_runs.py, which reads the timer's times."""
-    job = next(j for j in cr.JOBS if j.file == "instagram.yml")
-    due = [s for s in cr.timer_slots(job, now.date()) if s + cr.TIMER_GRACE <= now][-2:]
+def timer_problem(now, runs, cr, paused=frozenset()):
+    """A needs-you line if the timer looks stopped. runs: workflow file -> today's runs (gh run list);
+    cr: run-check/check_runs.py, which reads the timer's times; paused: workflow files turned off."""
+    slots = {}
+    for job in cr.JOBS:
+        if job.file in paused:
+            continue
+        for s in cr.timer_slots(job, now.date()):
+            if s + cr.TIMER_GRACE <= now:
+                slots.setdefault(s, set()).add(job.file)
+    due = sorted(slots)[-2:]
     if not due:
         return []
-    starts = [et(r["createdAt"]) for r in runs if r["event"] == "workflow_dispatch"]
-    if any(s <= t < s + cr.TIMER_GRACE for s in due for t in starts):
-        return []
-    return [f"The Cloudflare timer didn't start Instagram at {' or '.join(clock(s) for s in due)}, so it may have "
+    for s in due:
+        for file in slots[s]:
+            if any(r["event"] == "workflow_dispatch" and s <= et(r["createdAt"]) < s + cr.TIMER_GRACE
+                   for r in runs.get(file, [])):
+                return []
+    return [f"The Cloudflare timer didn't start anything at {' or '.join(clock(s) for s in due)}, so it may have "
             "stopped. Check the spanish-club-timer Worker on Cloudflare (Workers > spanish-club-timer > Logs)."]
+
+
+# ---- paused workflows --------------------------------------------------------------------
+# Turning a workflow off on GitHub (gh workflow disable, or Actions > the workflow > Disable) pauses
+# that job. The check-in then skips it, with one line in the summary, until it's turned back on.
+
+def workflow_states():
+    """Workflow file -> its state on GitHub: active, disabled_manually, disabled_inactivity, ..."""
+    out = sh(["gh", "workflow", "list", "-R", REPO_NAME, "--all", "--json", "path,state"])
+    if out.returncode != 0:
+        raise RuntimeError(f"gh workflow list failed: {out.stderr.strip()[:200]}")
+    return {pathlib.PurePosixPath(w["path"]).name: w["state"] for w in json.loads(out.stdout or "[]")}
+
+
+def paused_note(label, file, state):
+    """(report line, needs-you lines) for a job whose workflow isn't on. Turned off by hand is a
+    pause the organizer chose, so it's only reported. Turned off by GitHub (say, after 60 days
+    without activity) wasn't chosen, so it needs the organizer."""
+    what = "nothing posts to Instagram or Facebook" if file == "instagram.yml" else "it doesn't run"
+    if state == "disabled_manually":
+        return f"{label}: paused. Its workflow is turned off on GitHub, so {what}.", []
+    return (f"{label}: off ({state}), so {what}.",
+            [f"{label}: GitHub turned its workflow off ({state}). To turn it back on: GitHub > Actions > "
+             f"{label} > Enable workflow."])
 
 
 # ---- starting jobs and sending the note ---------------------------------------------------
@@ -331,7 +367,18 @@ def main(argv=None):
          lambda r: sync_job("Meetup", now, meetup, r, "not switched on.")),
     ]
     report, needs, started, broken, todays = [], [], [], False, {}
+    try:
+        states = workflow_states()
+    except Exception as e:  # noqa: BLE001 - report and keep going, as if every job were on
+        report.append(f"Paused jobs: COULDN'T CHECK ({str(e)[:200]})")
+        broken, states = True, {}
+    paused = {f for f, st in states.items() if st != "active"}
     for label, file, action, check in jobs:
+        if file in paused:
+            line, need = paused_note(label, file, states[file])
+            report.append(line)
+            needs += need
+            continue
         try:
             runs = todays[file] = runs_today(file, now)
             lines, pending, need = check(runs)
@@ -351,13 +398,17 @@ def main(argv=None):
         elif pending:
             report.append(f"{label}: would start {action} (run with --auto).")
     try:
-        needs += meta_problems(meta_log_comments(now), now)
+        # Instagram and Facebook both post from instagram.yml; while it's paused, the app's errors are known.
+        if "instagram.yml" not in paused:
+            needs += meta_problems(meta_log_comments(now), now)
     except Exception as e:  # noqa: BLE001 - report and keep going
         report.append(f"Meta app check: COULDN'T CHECK ({str(e)[:200]})")
         broken = True
     try:
         cr = load_module("check_runs", "run-check/check_runs.py")
-        needs += timer_problem(now, todays.get("instagram.yml") or runs_today("instagram.yml", now), cr)
+        runs = {j.file: todays[j.file] if j.file in todays else runs_today(j.file, now)
+                for j in cr.JOBS if j.file not in paused}
+        needs += timer_problem(now, runs, cr, paused)
     except Exception as e:  # noqa: BLE001 - report and keep going
         report.append(f"Timer check: COULDN'T CHECK ({str(e)[:200]})")
         broken = True
