@@ -105,6 +105,20 @@
   "ticket_end": "2026-12-03T00:45:00Z",
   "title": "Spanish Club for Socialists - Online"
  },
+ "evt-Nv1AjWdfsP43pT9": {
+  "draft": false,
+  "eventbrite_id": "2006122777230",
+  "eventbrite_url": "https://www.eventbrite.com/e/spanish-club-for-socialists-st-stephens-tickets-2006122777230",
+  "fingerprint": "a16e443f5091819a",
+  "image_sha": "d6cbc1c1f5f0b5e4",
+  "luma_url": "https://luma.com/spanish-vnin",
+  "made_by": "sync",
+  "start": "2027-01-12T00:00:00.000Z",
+  "status": "published",
+  "ticket_class_id": "3463148040",
+  "ticket_end": "2027-01-12T01:30:00Z",
+  "title": "Spanish Club for Socialists - St. Stephen's"
+ },
  "evt-Wc8cRPNIvNrXaX9": {
   "draft": false,
   "eventbrite_id": "2004695992679",
