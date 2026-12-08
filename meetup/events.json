@@ -88,6 +88,19 @@
   "status": "published",
   "title": "Spanish Club for Socialists - Online"
  },
+ "evt-Nv1AjWdfsP43pT9": {
+  "draft": false,
+  "fingerprint": "4489c9c1841a6ffa",
+  "image_sha": "d6cbc1c1f5f0b5e4",
+  "luma_url": "https://luma.com/spanish-vnin",
+  "made_by": "sync",
+  "meetup_event_id": "317748763",
+  "meetup_url": "https://www.meetup.com/spanishclubforsocialists/events/317748763/",
+  "photo": true,
+  "start": "2027-01-12T00:00:00.000Z",
+  "status": "published",
+  "title": "Spanish Club for Socialists - St. Stephen's"
+ },
  "evt-Wc8cRPNIvNrXaX9": {
   "fingerprint": "b82bd47fe40554a1",
   "image_sha": "66446531a7498f36",
