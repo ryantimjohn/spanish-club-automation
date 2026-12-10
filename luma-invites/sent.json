@@ -44,7 +44,9 @@
  "evt-clZ5VTUtnaxnF7W": {
   "at": "2026-12-10T10:08-05:00",
   "event": "2026-12-10",
-  "status": "sending"
+  "invited": 793,
+  "skipped": 0,
+  "status": "sent"
  },
  "evt-cpTGXWsa9rvurzm": {
   "at": "2026-12-01T10:07-05:00",
