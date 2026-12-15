@@ -4,6 +4,7 @@
   "organizer_id": "121973842727",
   "venues": {
    "liberation-center": "300197554",
+   "patchwork": "300582996",
    "st-stephens": "300197551"
   }
  },
@@ -188,6 +189,20 @@
   "ticket_class_id": "3460051974",
   "ticket_end": "2026-12-08T01:30:00Z",
   "title": "Spanish Club for Socialists - St. Stephen's"
+ },
+ "evt-dBMxyPz4I3xOLEf": {
+  "draft": false,
+  "eventbrite_id": "2006834084770",
+  "eventbrite_url": "https://www.eventbrite.com/e/spanish-club-for-socialists-patchwork-tickets-2006834084770",
+  "fingerprint": "bd2d12c0a6ee6b56",
+  "image_sha": "52ad36ec92118a7c",
+  "luma_url": "https://luma.com/spanish-0fl7",
+  "made_by": "sync",
+  "start": "2027-01-06T00:30:00.000Z",
+  "status": "published",
+  "ticket_class_id": "3464249140",
+  "ticket_end": "2027-01-06T02:00:00Z",
+  "title": "Spanish Club for Socialists - Patchwork"
  },
  "evt-gNkVxaoC0i0mFQO": {
   "draft": false,
