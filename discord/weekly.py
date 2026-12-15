@@ -51,7 +51,7 @@ LOOK_AHEAD = 70         # Days of future events read from Luma, to find the nigh
 
 # Regular nights, by the end of the Luma title: (weekday, Monday = 0), and the name used when it's off.
 REGULAR = {"St. Stephen's": (0, "St. Stephen's night"),
-           "Dupont": (1, "Dupont night"),
+           "Patchwork": (1, "Patchwork night"),
            "Online": (2, "Online session")}
 
 # Known places, by street address: (how a line shows it, how a break note says "we're back ...").
@@ -107,7 +107,7 @@ def times(event):
 
 
 def kind(event):
-    """'St. Stephen's', 'Online' or 'Dupont' for a regular night (the end of its Luma title), else None."""
+    """'St. Stephen's', 'Online' or 'Patchwork' for a regular night (the end of its Luma title), else None."""
     tail = (event.get("name") or "").rsplit(" - ", 1)[-1].strip()
     return tail if tail in REGULAR else None
 

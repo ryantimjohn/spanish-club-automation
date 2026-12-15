@@ -32,7 +32,7 @@ spec.loader.exec_module(ce)
 
 # Luma event name -> flyer folder and the name used in the flyer's file name.
 KINDS = [("St. Stephen", "St. Stephen's"), ("Online", "Online"),
-         ("Liberation Center", "Liberation Center"), ("Dupont", "Dupont")]
+         ("Liberation Center", "Liberation Center"), ("Patchwork", "Patchwork")]
 
 
 def upcoming():
@@ -66,6 +66,14 @@ def upload(path):
         if r.status not in (200, 201, 204):
             raise RuntimeError(f"upload failed: HTTP {r.status}")
     return up["file_url"]
+
+
+def record(event_id, path, url):
+    """Remember which flyer an event has, so a rerun only uploads flyers that changed."""
+    done = json.loads(DONE.read_text(encoding="utf-8")) if DONE.exists() else {}
+    done[event_id] = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                      "file": f"{path.parent.name}/{path.name}", "cover_url": url}
+    DONE.write_text(json.dumps(done, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def main():
@@ -103,8 +111,7 @@ def main():
         print(f"{'UPDATED ' if ok else 'MISMATCH'} {day:%Y-%m-%d} {ev['id']} {ev.get('url', '')} {url}")
         if not ok:
             sys.exit(1)
-        done[ev["id"]] = {"sha256": sha, "file": f"{path.parent.name}/{path.name}", "cover_url": url}
-        DONE.write_text(json.dumps(done, indent=1, ensure_ascii=False), encoding="utf-8")
+        record(ev["id"], path, url)
 
 
 if __name__ == "__main__":

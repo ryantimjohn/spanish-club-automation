@@ -1,10 +1,11 @@
-"""Create the weekly Spanish Club events (St. Stephen's / Dupont / Online) on Luma
-until conversation guide #52 is used, skipping holidays.
+"""Create the weekly Spanish Club events (St. Stephen's / Patchwork / Online) on Luma
+until conversation guide #52 is used, skipping holidays. Patchwork runs only between its "from" and "until".
 
 Usage:
   python create_events.py                 # dry run: print the schedule
   python create_events.py --only N        # create only event number N from the schedule
   python create_events.py --apply         # create every event in the schedule
+  add --series Patchwork (or Online, "St. Stephen's") to print or create only that night
 Needs LUMA_API_KEY in the environment for --only / --apply.
 """
 import json
@@ -34,10 +35,6 @@ def _user_env(name):
 # kept out of this file because the repository is public.
 ZOOM_PWD = _user_env("ZOOM_PWD")
 ZOOM_URL = f"https://us02web.zoom.us/j/83064162001?pwd={ZOOM_PWD}"
-
-# Patchwork's old space (1506 19th St NW) on Google Maps. Dupont events can't be created while the
-# template still points here; Patchwork moved to 1901 18th St NW.
-OLD_PATCHWORK_PLACE_ID = "ChIJ-c1uWqW3t4kRzeVoo-OqgNk"
 
 LOG = Path(__file__).with_name("created_events.json")
 
@@ -137,6 +134,7 @@ QUESTION = {
 }
 
 # Dates with no event. A week where every day is skipped uses no guide.
+# The club meets on Eid al-Fitr and the first night of Passover (organizer, Dec 15, 2026).
 SKIP = {
     date(2026, 11, 25): "Day before Thanksgiving (travel)",
     date(2026, 12, 21): "Christmas week",
@@ -147,7 +145,6 @@ SKIP = {
     date(2026, 12, 30): "Week between Christmas and New Year's",
     date(2027, 1, 18): "Martin Luther King Jr. Day",
     date(2027, 2, 15): "Presidents' Day",
-    date(2027, 4, 21): "First night of Passover",
     date(2027, 5, 31): "Memorial Day",
     date(2027, 7, 5): "Independence Day (observed)",
 }
@@ -173,22 +170,29 @@ SERIES = [
         "description": IN_PERSON.replace("{support}", VENMO_LINE),
     },
     {
-        "key": "Dupont",
+        # Called Dupont until Dec 15, 2026, when it was at 1506 19th St NW (organizer's new name).
+        "key": "Patchwork",
         "weekday": 1,
         "start": time(19, 30),
         "minutes": 90,
         "with_guide": True,
+        # Patchwork agreed to every Tuesday, January to March 2027 (organizer, Dec 15, 2026).
+        "from": date(2027, 1, 5),
+        "until": date(2027, 3, 30),
+        # What Luma must show for the place, checked after each event is made.
+        "address": "1901 18th St NW",
+        "dated_flyer_only": True,
         "fields": {
-            "name": "Spanish Club for Socialists - Dupont",
-            # Patchwork moved to 1901 18th St NW (organizer, Nov 10, 2026). Before a Dupont season, set
-            # this to the new space's Google place_id and door directions; until then the script refuses
-            # to create Dupont events (see OLD_PATCHWORK_PLACE_ID).
+            "name": "Spanish Club for Socialists - Patchwork",
+            # Patchwork's own Google Maps listing. Google moved it with them to 1901 18th St NW (checked
+            # Dec 15, 2026), so the id is the same as at 1506 19th St NW. The door is on 18th Street with
+            # big letters, so there's no door note (organizer, Dec 15, 2026). There's no fallback cover:
+            # the old one shows the old address, so each event needs its dated flyer.
             "geo_address_json": {
                 "type": "google",
                 "place_id": "ChIJ-c1uWqW3t4kRzeVoo-OqgNk",
                 "description": "",
             },
-            "cover_url": "https://images.lumacdn.com/uploads/h6/05a373ac-2c17-4514-a6fc-ae9a78bf5a00.png",
             "font": "geist-mono",
             "tint_color": "#422544",
         },
@@ -239,6 +243,8 @@ def build_schedule():
         held = []
         for s in SERIES:
             day = week + timedelta(days=s["weekday"])
+            if not s.get("from", date.min) <= day <= s.get("until", date.max):
+                continue  # this night isn't running then
             if day in SKIP:
                 skipped.append((day, s["key"], SKIP[day]))
                 continue
@@ -248,7 +254,8 @@ def build_schedule():
             body["start_at"] = start.astimezone(ZoneInfo("UTC")).isoformat().replace("+00:00", "Z")
             body["end_at"] = end.astimezone(ZoneInfo("UTC")).isoformat().replace("+00:00", "Z")
             body["description_md"] = s["description"].replace("{guide}", guide_link(doc))
-            held.append({"local_start": start, "series": s["key"],
+            held.append({"local_start": start, "series": s["key"], "address": s.get("address"),
+                         "dated_flyer_only": s.get("dated_flyer_only", False),
                          "doc": doc if s["with_guide"] else None, "body": body})
         if held:
             events.extend(held)
@@ -290,8 +297,23 @@ def existing_keys(events):
         cursor = page["next_cursor"]
 
 
+def covers():
+    """update_covers.py, which knows the dated flyers and uploads them (it loads this file too)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("update_covers", Path(__file__).with_name("update_covers.py"))
+    uc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(uc)
+    return uc
+
+
 def main():
     events, skipped = build_schedule()
+    if "--series" in sys.argv:
+        series = sys.argv[sys.argv.index("--series") + 1]
+        if series not in [s["key"] for s in SERIES]:
+            sys.exit(f"No series called {series!r}.")
+        events = [e for e in events if e["series"] == series]
+        skipped = [x for x in skipped if x[1] == series]
     for i, e in enumerate(events, 1):
         guide = f"#{e['doc']}" if e["doc"] else "-"
         print(f"{i:3}  {e['local_start']:%a %Y-%m-%d %I:%M%p}  {e['series']:<14} guide {guide}")
@@ -308,12 +330,12 @@ def main():
         return
 
     have = existing_keys(targets)
-    old_patchwork = [e for e in targets if e["series"] == "Dupont"
-                     and (e["body"]["name"], e["body"]["start_at"]) not in have
-                     and e["body"].get("geo_address_json", {}).get("place_id") == OLD_PATCHWORK_PLACE_ID]
-    if old_patchwork:
-        sys.exit("New Dupont events would point at Patchwork's old space on Google Maps. Set the new space's "
-                 "place_id and door directions in the Dupont template first.")
+    uc = covers()
+    flyers = {id(e): uc.flyer_for(e["body"]) for e in targets}
+    missing = [flyers[id(e)][2] for e in targets if e["dated_flyer_only"] and not flyers[id(e)][1]
+               and (e["body"]["name"], e["body"]["start_at"]) not in have]
+    if missing:
+        sys.exit("Nothing was created. These dated flyers are missing:\n  " + "\n  ".join(missing))
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
     for e in targets:
         b = e["body"]
@@ -321,13 +343,24 @@ def main():
         if (b["name"], b["start_at"]) in have:
             print(f"SKIP {label}: already on the calendar")
             continue
+        flyer = flyers[id(e)][1]
+        if flyer:
+            b["cover_url"] = uc.upload(flyer)
         created = call("POST", "/v1/events/create", b)
         ev = call("GET", f"/v1/events/get?event_id={created['id']}")
+        if flyer:
+            uc.record(created["id"], flyer, b["cover_url"])
         log.append({"id": created["id"], "url": ev["url"], "series": e["series"],
                     "start_at": b["start_at"], "doc": e["doc"]})
         LOG.write_text(json.dumps(log, indent=1), encoding="utf-8")
-        ok = ev["description_md"].strip() == b["description_md"].strip() and ev["start_at"].startswith(b["start_at"][:16])
-        print(f"CREATED {label}: {ev['url']} ({created['id']}){'' if ok else '  <-- CHECK: fields differ'}")
+        place = (ev.get("geo_address_json") or {}).get("full_address") or ""
+        ok = (ev["description_md"].strip() == b["description_md"].strip()
+              and ev["start_at"].startswith(b["start_at"][:16])
+              and ev.get("cover_url") == b.get("cover_url")
+              and (not e["address"] or e["address"] in place))
+        print(f"CREATED {label}: {ev['url']} ({created['id']}){'  ' + place if place else ''}")
+        if not ok:
+            sys.exit("Stopped: this event's text, time, cover or address isn't what was sent. Check it on Luma.")
 
 
 if __name__ == "__main__":

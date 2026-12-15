@@ -56,8 +56,8 @@ KINDS = {  # Luma name contains -> kind, flyer folder, what to search in Partifu
     "Liberation Center": {"kind": "Liberation Center", "folder": "Liberation Center",
                           "location": "337 H St NE, Washington, DC", "display_name": "DC Liberation Center",
                           "swatch": "dark red", "first_line": None},
-    "Dupont": {"kind": "Dupont", "folder": "Dupont", "location": "1901 18th St NW, Washington, DC 20009",
-               "display_name": "Patchwork", "swatch": "plum", "first_line": None},
+    "Patchwork": {"kind": "Patchwork", "folder": "Patchwork", "location": "1901 18th St NW, Washington, DC 20009",
+                  "display_name": "Patchwork", "swatch": "plum", "first_line": None},
 }
 
 HERE = Path(__file__).resolve().parent

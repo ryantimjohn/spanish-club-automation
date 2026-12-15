@@ -27,7 +27,7 @@ FLYERS_ROOT = REPO.parent.parent  # Documents\Spanish Club Flyers (the flyers li
 SQUARES = HERE / "squares.json"
 
 PLACES = {"st-stephens": "St. Stephen's", "online": "Online", "liberation-center": "Liberation Center",
-          "dupont": "Dupont"}
+          "patchwork": "Patchwork"}
 
 
 def square_for(ig_image):

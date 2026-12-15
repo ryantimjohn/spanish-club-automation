@@ -15,11 +15,11 @@ export LUMA_API_KEY=$(powershell.exe -NoProfile -Command "[Environment]::GetEnvi
 Run Python with `python -I -X utf8`.
 
 ## create_events.py
-Makes a season of weekly events: St. Stephen's on Mondays, Online on Wednesdays, and Dupont on Tuesdays when it's running.
+Makes a season of weekly events: St. Stephen's on Mondays, Online on Wednesdays, and Patchwork on Tuesdays when it's running (called Dupont until Dec 15, 2026).
 - **Every event gets:** the organizer's description (`IN_PERSON` or `ONLINE`, from Nov 11, 2026), with the Discord invite line, and the optional "How did you hear about us?" question. The text leaves out the date, time and address, since Luma shows them itself. Meetup, Eventbrite and Partiful copy it, and drop the paragraph with the Zoom link, so keep that link alone in its paragraph.
 - **In-person events get:** that week's conversation guide, by title, at the top, then "Haven't read it? Come anyway…" (organizer's wording, Nov 17, 2026), and the Venmo line (`VENMO_LINE`). A Liberation Center night uses `LIBERATION_LINE` instead.
-- **Before a new season, edit:** `FIRST_WEEK`, the `DOCS` guide list, `SKIP` (holidays and breaks), and the Dupont address. Patchwork's new space is 1901 18th St NW.
-- **How to run it:** a plain run prints the schedule. `--only N` creates event N, so make one as a sample first. `--apply` creates the rest and skips events that already exist.
+- **Before a new season, edit:** `FIRST_WEEK`, the `DOCS` guide list, `SKIP` (holidays and breaks), and Patchwork's `from` and `until` dates.
+- **How to run it:** a plain run prints the schedule. `--only N` creates event N, so make one as a sample first. `--apply` creates the rest and skips events that already exist. `--series Patchwork` limits either one to that night. Each new event gets its dated square flyer as the cover when there is one; Patchwork nights aren't created without it. The script stops if Luma shows a different address, text, time or cover than it sent.
 
 ## luma_cleanup.py
 The Nov 10, 2026 cleanup: it swapped the free-course line for the Discord line and added the question. A plain run is a dry run, `--only EVENT_ID` changes one event, and `--apply` changes all of them. Edits go out with `suppress_email`, so guests get no emails. You can run it again safely: events that are already done are skipped.

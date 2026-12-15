@@ -26,7 +26,7 @@ def kind(event):
     name = event.get("name") or ""
     if event.get("meeting_url") or name.endswith("Online"):
         return "Online"
-    for k in ("St. Stephen", "Liberation Center", "Dupont"):
+    for k in ("St. Stephen", "Liberation Center", "Patchwork"):
         if k in name:
             return k
     return None

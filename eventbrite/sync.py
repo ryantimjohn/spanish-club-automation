@@ -59,7 +59,7 @@ KINDS = {  # Luma name contains -> (kind, image slug, venue key, extra line for 
     "St. Stephen": ("St. Stephen's", "st-stephens", "st-stephens", "Please come in the side door!"),
     "Online": ("Online", "online", "online", None),
     "Liberation Center": ("Liberation Center", "liberation-center", "liberation-center", None),
-    "Dupont": ("Dupont", "dupont", "dupont", None),
+    "Patchwork": ("Patchwork", "patchwork", "patchwork", None),
 }
 VENUES = {  # created on Eventbrite the first time they're needed
     "st-stephens": {"name": "St. Stephen and the Incarnation Episcopal Church",
@@ -68,9 +68,9 @@ VENUES = {  # created on Eventbrite the first time they're needed
     "liberation-center": {"name": "DC Liberation Center",
                           "address": {"address_1": "337 H St NE", "city": "Washington", "region": "DC",
                                       "postal_code": "20002", "country": "US"}},
-    "dupont": {"name": "Patchwork",
-               "address": {"address_1": "1901 18th St NW", "city": "Washington", "region": "DC",
-                           "postal_code": "20009", "country": "US"}},
+    "patchwork": {"name": "Patchwork",
+                  "address": {"address_1": "1901 18th St NW", "city": "Washington", "region": "DC",
+                              "postal_code": "20009", "country": "US"}},
 }
 
 HERE = pathlib.Path(__file__).resolve().parent

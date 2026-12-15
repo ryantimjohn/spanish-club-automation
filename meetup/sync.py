@@ -59,14 +59,14 @@ KINDS = {  # Luma name contains -> (kind, image slug, venue key, "how to find us
     "St. Stephen": ("St. Stephen's", "st-stephens", "st-stephens", "Please come in the side door!"),
     "Online": ("Online", "online", "online", None),
     "Liberation Center": ("Liberation Center", "liberation-center", "liberation-center", None),
-    "Dupont": ("Dupont", "dupont", "dupont", None),
+    "Patchwork": ("Patchwork", "patchwork", "patchwork", None),
 }
 VENUES = {  # Meetup venue ids are kept in venues.json; a missing one is found or created the first time
     "st-stephens": {"name": "St. Stephen and the Incarnation Episcopal Church", "address": "1525 Newton St NW",
                     "city": "Washington", "state": "DC", "country": "us"},
     "liberation-center": {"name": "DC Liberation Center", "address": "337 H St NE",
                           "city": "Washington", "state": "DC", "country": "us"},
-    "dupont": {"name": "Patchwork", "address": "1901 18th St NW", "city": "Washington", "state": "DC", "country": "us"},
+    "patchwork": {"name": "Patchwork", "address": "1901 18th St NW", "city": "Washington", "state": "DC", "country": "us"},
 }
 
 HERE = pathlib.Path(__file__).resolve().parent
