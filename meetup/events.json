@@ -218,6 +218,19 @@
   "status": "published",
   "title": "Spanish Club for Socialists - St. Stephen's"
  },
+ "evt-q5m3RsF2h1oSaFP": {
+  "draft": false,
+  "fingerprint": "e708273d7e5bef93",
+  "image_sha": "733194620aa8292c",
+  "luma_url": "https://luma.com/spanish-76bo",
+  "made_by": "sync",
+  "meetup_event_id": "317845249",
+  "meetup_url": "https://www.meetup.com/spanishclubforsocialists/events/317845249/",
+  "photo": true,
+  "start": "2027-01-20T00:30:00.000Z",
+  "status": "published",
+  "title": "Spanish Club for Socialists - Patchwork"
+ },
  "evt-uJrBRuX4kmOiwhf": {
   "luma_url": "https://luma.com/qzrrckkb",
   "made_by": "hand (Claude in Chrome), 2026-11-10",
