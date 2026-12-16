@@ -246,6 +246,20 @@
   "ticket_end": "2026-12-01T01:30:00Z",
   "title": "Spanish Club for Socialists - St. Stephen's"
  },
+ "evt-q5m3RsF2h1oSaFP": {
+  "draft": false,
+  "eventbrite_id": "2006914090068",
+  "eventbrite_url": "https://www.eventbrite.com/e/spanish-club-for-socialists-patchwork-tickets-2006914090068",
+  "fingerprint": "14d04d7fe16eac37",
+  "image_sha": "733194620aa8292c",
+  "luma_url": "https://luma.com/spanish-76bo",
+  "made_by": "sync",
+  "start": "2027-01-20T00:30:00.000Z",
+  "status": "published",
+  "ticket_class_id": "3464388326",
+  "ticket_end": "2027-01-20T02:00:00Z",
+  "title": "Spanish Club for Socialists - Patchwork"
+ },
  "evt-uJrBRuX4kmOiwhf": {
   "draft": false,
   "eventbrite_id": "2004695977634",
