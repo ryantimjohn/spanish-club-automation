@@ -106,6 +106,20 @@
   "ticket_end": "2027-01-05T01:30:00Z",
   "title": "Spanish Club for Socialists - St. Stephen's"
  },
+ "evt-ISG1GZVRO69iVEn": {
+  "draft": false,
+  "eventbrite_id": "2007756256009",
+  "eventbrite_url": "https://www.eventbrite.com/e/spanish-club-for-socialists-st-stephens-tickets-2007756256009",
+  "fingerprint": "0222df12e27e7925",
+  "image_sha": "929a644c9d47d9d6",
+  "luma_url": "https://luma.com/spanish-t0kn",
+  "made_by": "sync",
+  "start": "2027-01-26T00:00:00.000Z",
+  "status": "published",
+  "ticket_class_id": "3465781101",
+  "ticket_end": "2027-01-26T01:30:00Z",
+  "title": "Spanish Club for Socialists - St. Stephen's"
+ },
  "evt-ITwP0Uf5iSOm3zR": {
   "draft": false,
   "eventbrite_id": "2004696028787",
