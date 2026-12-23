@@ -301,5 +301,19 @@
   "ticket_class_id": "3460051917",
   "ticket_end": "2026-11-12T00:45:00Z",
   "title": "Spanish Club for Socialists - Online"
+ },
+ "evt-zFYUc44LatEM7Ju": {
+  "draft": false,
+  "eventbrite_id": "2007756259018",
+  "eventbrite_url": "https://www.eventbrite.com/e/spanish-club-for-socialists-patchwork-tickets-2007756259018",
+  "fingerprint": "2d455c09a5ede1c8",
+  "image_sha": "776d6d882c05ba35",
+  "luma_url": "https://luma.com/spanish-1cea",
+  "made_by": "sync",
+  "start": "2027-01-27T00:30:00.000Z",
+  "status": "published",
+  "ticket_class_id": "3465781108",
+  "ticket_end": "2027-01-27T02:00:00Z",
+  "title": "Spanish Club for Socialists - Patchwork"
  }
 }
