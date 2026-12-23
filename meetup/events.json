@@ -267,5 +267,18 @@
   "start": "2026-11-12T00:00:00.000Z",
   "status": "published",
   "title": "Spanish Club for Socialists - Online"
+ },
+ "evt-zFYUc44LatEM7Ju": {
+  "draft": false,
+  "fingerprint": "15037e0081d95866",
+  "image_sha": "776d6d882c05ba35",
+  "luma_url": "https://luma.com/spanish-1cea",
+  "made_by": "sync",
+  "meetup_event_id": "317931649",
+  "meetup_url": "https://www.meetup.com/spanishclubforsocialists/events/317931649/",
+  "photo": true,
+  "start": "2027-01-27T00:30:00.000Z",
+  "status": "published",
+  "title": "Spanish Club for Socialists - Patchwork"
  }
 }
