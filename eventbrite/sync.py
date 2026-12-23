@@ -366,19 +366,47 @@ def multipart(fields, file_field, filename, data, ctype="image/png"):
     return b"".join(parts), f"multipart/form-data; boundary={b}"
 
 
-def upload_logo(path):
-    data = path.read_bytes()
-    inst = eb("GET", "/media/upload/?type=image-event-logo")
-    body, ctype = multipart(inst.get("upload_data") or {}, inst.get("file_parameter_name") or "file", path.name, data)
-    req = urllib.request.Request(inst["upload_url"], data=body, method=inst.get("upload_method") or "POST",
-                                 headers={"content-type": ctype, "user-agent": UA})
+UPLOAD_TRIES = 3
+
+
+def upload_refusal(err, inst):
+    """Eventbrite's own short reason for refusing an upload, with the one-time upload values taken out."""
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            r.read()
-    except urllib.error.HTTPError as e:
-        raise Problem(f"The image upload failed ({e.code}).") from None
-    got = eb("POST", "/media/upload/", {"upload_token": inst["upload_token"], "crop_mask": crop_mask(data)})
-    return got["id"]
+        text = str(json.loads(err.read().decode("utf-8", "replace")).get("message") or "")
+    except Exception:  # noqa: BLE001 - any odd answer just means there's no reason to show
+        return ""
+    for v in [inst.get("upload_token"), *(inst.get("upload_data") or {}).values()]:
+        if v and len(str(v)) > 5:
+            text = text.replace(str(v), "***")
+    return safe(text)[:80]
+
+
+def upload_logo(path):
+    """Upload a flyer and return its Eventbrite image id. Eventbrite's upload service can refuse or fail a good
+    upload (401s from GitHub on Dec 22, 2026, and a 500 from the organizer's PC), so a failed try waits and
+    starts again with a fresh upload grant. The Problem carries Eventbrite's reason for the last failure."""
+    data = path.read_bytes()
+    why = ""
+    for attempt in range(UPLOAD_TRIES):
+        if attempt:
+            time.sleep(5 * attempt)
+        inst = eb("GET", "/media/upload/?type=image-event-logo")
+        body, ctype = multipart(inst.get("upload_data") or {}, inst.get("file_parameter_name") or "file", path.name, data)
+        req = urllib.request.Request(inst["upload_url"], data=body, method=inst.get("upload_method") or "POST",
+                                     headers={"content-type": ctype, "user-agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                r.read()
+        except urllib.error.HTTPError as e:
+            reason = upload_refusal(e, inst)
+            why = f"{e.code}: {reason}" if reason else str(e.code)
+            continue
+        except (urllib.error.URLError, TimeoutError):
+            why = "no answer"
+            continue
+        got = eb("POST", "/media/upload/", {"upload_token": inst["upload_token"], "crop_mask": crop_mask(data)})
+        return got["id"]
+    raise Problem(f"The image upload failed ({why}).")
 
 
 def set_content(eid, purpose, modules, access_type=None):

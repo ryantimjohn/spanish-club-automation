@@ -158,5 +158,66 @@ class Plan(unittest.TestCase):
         self.assertEqual(self.kinds(sync.plan([past, other, STS], done, NOW, ALWAYS)), [("skip", "evt-x")])
 
 
+
+class UploadLogo(unittest.TestCase):
+    """The flyer upload tries again with a fresh grant, and reports Eventbrite's reason if it never works."""
+
+    def run_upload(self, answers):
+        import io
+        import tempfile
+        import urllib.error
+        calls = {"grants": 0, "uploads": 0, "sleeps": []}
+
+        def fake_eb(method, path, body=None):
+            if method == "GET":
+                calls["grants"] += 1
+                n = calls["grants"]
+                return {"upload_url": "https://upload.example/x", "upload_method": "POST", "file_parameter_name": "file",
+                        "upload_token": f"token-{n}", "upload_data": {"upload_grant": f"grant-secret-{n}"}}
+            return {"id": f"image-for-{body['upload_token']}"}
+
+        class Answer:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return b"{}"
+
+        def fake_urlopen(req, timeout=None):
+            a = answers[calls["uploads"]]
+            calls["uploads"] += 1
+            if a == 200:
+                return Answer()
+            raise urllib.error.HTTPError(req.full_url, a[0], "refused", {}, io.BytesIO(a[1]))
+
+        keep = (sync.eb, sync.urllib.request.urlopen, sync.time.sleep, sync.crop_mask)
+        sync.eb, sync.urllib.request.urlopen = fake_eb, fake_urlopen
+        sync.time.sleep, sync.crop_mask = calls["sleeps"].append, lambda data: None
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                f = pathlib.Path(d) / "flyer.png"
+                f.write_bytes(b"png")
+                return sync.upload_logo(f), calls
+        finally:
+            sync.eb, sync.urllib.request.urlopen, sync.time.sleep, sync.crop_mask = keep
+
+    def test_first_try_works(self):
+        got, calls = self.run_upload([200])
+        self.assertEqual((got, calls["grants"], calls["sleeps"]), ("image-for-token-1", 1, []))
+
+    def test_second_try_uses_a_fresh_grant(self):
+        got, calls = self.run_upload([(401, b'{"message":"Invalid upload grant"}'), 200])
+        self.assertEqual((got, calls["grants"], calls["sleeps"]), ("image-for-token-2", 2, [5]))
+
+    def test_gives_up_with_eventbrites_reason(self):
+        refused = (401, b'{"message":"Invalid upload grant grant-secret-3"}')
+        with self.assertRaises(sync.Problem) as c:
+            self.run_upload([refused, refused, refused])
+        self.assertEqual(str(c.exception), "The image upload failed (401: Invalid upload grant ***).")
+
+    def test_an_answer_that_is_not_json(self):
+        with self.assertRaises(sync.Problem) as c:
+            self.run_upload([(500, b"<html>oops</html>")] * 3)
+        self.assertEqual(str(c.exception), "The image upload failed (500).")
+
+
 if __name__ == "__main__":
     unittest.main()
