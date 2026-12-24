@@ -1,6 +1,6 @@
 {
  "about": "Posts the Spanish Club for Socialists Instagram account may publish. Only posts listed under 'approved' with a matching fingerprint are ever posted.",
- "built_at": "2026-12-03T03:58:25+00:00",
+ "built_at": "2026-12-15T14:27:35+00:00",
  "timezone": "America/New_York",
  "items": [
   {
@@ -1068,10 +1068,11 @@
    "slides": [
     {
      "image": "images/2027-01-01-cover.jpg",
-     "sha256": "5256ab9d8348a13d815b90f3413a04d3ba447d03959e62e92b28746dd8a432b5",
+     "sha256": "c1980c1367e079353cec41cb8fff2948e08d62abd1d02cbde441e6c4cdc7abc0",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-p01y",
+      "https://luma.com/spanish-0fl7",
       "https://luma.com/spanish-rm0h"
      ]
     },
@@ -1079,6 +1080,11 @@
      "image": "images/2027-01-04-st-stephens-45.jpg",
      "sha256": "fc570c6b63113115ab3912839cf9ea8715b9332b5ecc8bf1234aeb949d225187",
      "event": "https://luma.com/spanish-p01y"
+    },
+    {
+     "image": "images/2027-01-05-patchwork-45.jpg",
+     "sha256": "10a0d911c530d0a381d484063561cefd5edbd0812ae451b11c325ec6d9af9e05",
+     "event": "https://luma.com/spanish-0fl7"
     },
     {
      "image": "images/2027-01-06-online-45.jpg",
@@ -1103,6 +1109,10 @@
      "event": "https://luma.com/spanish-p01y"
     },
     {
+     "text": "Tue Jan 5 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-0fl7"
+    },
+    {
      "text": "Wed Jan 6 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-rm0h"
     },
@@ -1118,6 +1128,7 @@
    ],
    "events": {
     "https://luma.com/spanish-p01y": "2027-01-04T19:00",
+    "https://luma.com/spanish-0fl7": "2027-01-05T19:30",
     "https://luma.com/spanish-rm0h": "2027-01-06T19:00"
    },
    "depends_on": null,
@@ -1128,7 +1139,7 @@
      "https://luma.com/spanish-p01y"
     ]
    },
-   "fingerprint": "886fa9e8f4567aaa5af9df6be5deea493583a9cdfbc67ac7f7224c3dab650ee6"
+   "fingerprint": "4e08630a5c28970a2e94645cf96044b9451e504bec96a239912cb62fbd780a55"
   },
   {
    "id": "2027-01-01-cover-story",
@@ -1138,14 +1149,15 @@
    "slides": [
     {
      "image": "images/2027-01-01-cover-story.jpg",
-     "sha256": "ac4a295bdcd3e88e2eb6af7decc85752ed5a532e1f65852825f3e90c87c6a13a",
+     "sha256": "72b9f73fd43e4ec56be6a1634413a9b192b09e8e50b74c236741bec684a97d94",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-p01y",
+      "https://luma.com/spanish-0fl7",
       "https://luma.com/spanish-rm0h"
      ],
      "video": "videos/2027-01-01-cover-story.mp4",
-     "video_sha256": "021cbe6bf6e946df5dc5469f33c4bf78590171212de0046a7d041c293c6ab24a",
+     "video_sha256": "e215a99fa66125db0ed4075891538c1cce409a6fc3b9369c2a519a5becfcbaa1",
      "music": {
       "title": "Tío y Sobrino",
       "performer": "Banda Gascón",
@@ -1158,10 +1170,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-p01y": "2027-01-04T19:00",
+    "https://luma.com/spanish-0fl7": "2027-01-05T19:30",
     "https://luma.com/spanish-rm0h": "2027-01-06T19:00"
    },
    "depends_on": "2027-01-01-carousel",
-   "fingerprint": "3d2d07b1ee185a5a021a442e7f780ba6fac8d8a40b8cf1adeda56a57d1b369bc"
+   "fingerprint": "bc7a14027c9d3a5c77cf39138769b1d8ba8d9fa407a1659be11a2396ee0a83d7"
   },
   {
    "id": "2027-01-04-story",
@@ -1190,6 +1203,34 @@
    },
    "depends_on": null,
    "fingerprint": "a005ec54652f5577ea55c270859af2fd56935ad3331b7e96477db6a2c6b2af9c"
+  },
+  {
+   "id": "2027-01-05-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-01-04T21:00",
+   "slides": [
+    {
+     "image": "images/2027-01-05-patchwork-story.jpg",
+     "sha256": "1a1be88d95cc7898b2c5aacc909c5024d769e6f9d57debd0e78c6cb78d684ac7",
+     "event": "https://luma.com/spanish-0fl7",
+     "video": "videos/2027-01-05-patchwork-story.mp4",
+     "video_sha256": "44a447e5aaa2960c30b74ebf660eb180e07971f48a5c62a6c9f753e7f258e758",
+     "music": {
+      "title": "Gato y tiburón",
+      "performer": "Orquesta Tata Pereira",
+      "year": "1921",
+      "record": "Victor 72996",
+      "source": "https://www.loc.gov/item/jukebox-7999/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-0fl7": "2027-01-05T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "6c62a47139c49f5e9c241a887f1f3b6b29112b6f6239d0ad85f48c53eedf639e"
   },
   {
    "id": "2027-01-06-story",
@@ -1227,10 +1268,11 @@
    "slides": [
     {
      "image": "images/2027-01-08-cover.jpg",
-     "sha256": "8b9870a3949d80b1552deb0b46e24afffbd8fee0da7cd6682f4df441f04612bc",
+     "sha256": "12841eebc8d329e96be590110e4d402a05a85cc2f663c34a8a50c651e77ec125",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-vnin",
+      "https://luma.com/spanish-7eqb",
       "https://luma.com/spanish-y4gm"
      ]
     },
@@ -1238,6 +1280,11 @@
      "image": "images/2027-01-11-st-stephens-45.jpg",
      "sha256": "3d4095c40483b7b75b4f9e24589fdea7497625df92e3543f4ac7911aec01daea",
      "event": "https://luma.com/spanish-vnin"
+    },
+    {
+     "image": "images/2027-01-12-patchwork-45.jpg",
+     "sha256": "051a96edd9c8ec1298a840e946735d036c1caf0a0727921dfb762da7626acb9e",
+     "event": "https://luma.com/spanish-7eqb"
     },
     {
      "image": "images/2027-01-13-online-45.jpg",
@@ -1262,6 +1309,10 @@
      "event": "https://luma.com/spanish-vnin"
     },
     {
+     "text": "Tue Jan 12 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-7eqb"
+    },
+    {
      "text": "Wed Jan 13 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-y4gm"
     },
@@ -1277,6 +1328,7 @@
    ],
    "events": {
     "https://luma.com/spanish-vnin": "2027-01-11T19:00",
+    "https://luma.com/spanish-7eqb": "2027-01-12T19:30",
     "https://luma.com/spanish-y4gm": "2027-01-13T19:00"
    },
    "depends_on": null,
@@ -1287,7 +1339,7 @@
      "https://luma.com/spanish-vnin"
     ]
    },
-   "fingerprint": "169dd425bee94d2f07e88200fc8ccdd96b8c4695dd1c24c467a376a97f7648a1"
+   "fingerprint": "d907fd95a6d9e92bacfaba243181eb2ab376c1aae3da5aa49d84199b7fecac03"
   },
   {
    "id": "2027-01-08-cover-story",
@@ -1297,14 +1349,15 @@
    "slides": [
     {
      "image": "images/2027-01-08-cover-story.jpg",
-     "sha256": "d39712dda4f07b99b6eaf6d0b05553fb179e9462f42af3e0b2239b07a99faa74",
+     "sha256": "6aa32e4acfda192fb4fdf0320d7d2fe61eab0a5d09e44373cf820a75ae69b18d",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-vnin",
+      "https://luma.com/spanish-7eqb",
       "https://luma.com/spanish-y4gm"
      ],
      "video": "videos/2027-01-08-cover-story.mp4",
-     "video_sha256": "69a11544eeb00cfb6641b55de758c9dd3f5613f0d136e0e843c9d1557837b7fb",
+     "video_sha256": "48f2b08b2bd5811e966f78eb324b7a0ec0a4eb63f5a22e7866163bc8e1f0a36f",
      "music": {
       "title": "Plenilunio",
       "performer": "Cuarteto Nacional",
@@ -1317,10 +1370,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-vnin": "2027-01-11T19:00",
+    "https://luma.com/spanish-7eqb": "2027-01-12T19:30",
     "https://luma.com/spanish-y4gm": "2027-01-13T19:00"
    },
    "depends_on": "2027-01-08-carousel",
-   "fingerprint": "241a383c81e53112560335b61eb835cd01d7e956bf72c49432433c240d983d83"
+   "fingerprint": "9ac51f3dbf769bea402f0741dad6b1215b2b4098961e7452363ab13287174039"
   },
   {
    "id": "2027-01-11-story",
@@ -1349,6 +1403,34 @@
    },
    "depends_on": null,
    "fingerprint": "51e119c0977cf842afa2f647ab9965b77f68098fe60f6915660af63741c1bb82"
+  },
+  {
+   "id": "2027-01-12-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-01-11T21:00",
+   "slides": [
+    {
+     "image": "images/2027-01-12-patchwork-story.jpg",
+     "sha256": "da638eac66dbccfeef403d499f63f2b440631fa2ecdba5b972a73b06620b7011",
+     "event": "https://luma.com/spanish-7eqb",
+     "video": "videos/2027-01-12-patchwork-story.mp4",
+     "video_sha256": "43a65f0b0ba391c28f61f4d2997d3d67d84bbf28127d3649806397b76eddc9f5",
+     "music": {
+      "title": "Son de máquina",
+      "performer": "Orquesta Antonio M. Romeu",
+      "year": "1915",
+      "record": "Victor 67701",
+      "source": "https://www.loc.gov/item/jukebox-14452/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-7eqb": "2027-01-12T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "889acb36ae484992ba14cdc9db127a2a242fbe548d0df1322a759ac4c7d26e5a"
   },
   {
    "id": "2027-01-13-story",
@@ -1381,16 +1463,22 @@
   {
    "id": "2027-01-15-carousel",
    "kind": "carousel",
-   "what": "Weekly carousel: Jan 20",
+   "what": "Weekly carousel: Jan 19–20",
    "post_at": "2027-01-15T09:00",
    "slides": [
     {
      "image": "images/2027-01-15-cover.jpg",
-     "sha256": "480adf6b82027d145e90ef6eac036a527337c690e3f680b7d1ce819c97f4e576",
+     "sha256": "dfd73b42a99e0ea30950ec3fe3982537454c9f072bf3276a4b886902fa21d59b",
      "event": null,
      "lists_events": [
+      "https://luma.com/spanish-76bo",
       "https://luma.com/spanish-e7u0"
      ]
+    },
+    {
+     "image": "images/2027-01-19-patchwork-45.jpg",
+     "sha256": "80ebe13dddcd161546028eea80554e51601f901ce8176ec9dedd2ab3ef9df449",
+     "event": "https://luma.com/spanish-76bo"
     },
     {
      "image": "images/2027-01-20-online-45.jpg",
@@ -1409,6 +1497,10 @@
     },
     {
      "text": ""
+    },
+    {
+     "text": "Tue Jan 19 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-76bo"
     },
     {
      "text": "Wed Jan 20 · 7:00–7:45 PM · Online on Zoom",
@@ -1431,10 +1523,11 @@
     }
    ],
    "events": {
+    "https://luma.com/spanish-76bo": "2027-01-19T19:30",
     "https://luma.com/spanish-e7u0": "2027-01-20T19:00"
    },
    "depends_on": null,
-   "fingerprint": "f737d9a886de90178191972ab59dd6fa6d19cf47d944d64965451d852c8fdb2f"
+   "fingerprint": "5a59677f1341259f20f4135978eb25c3aef286d05bc574587c2288b6cd094d87"
   },
   {
    "id": "2027-01-15-cover-story",
@@ -1444,13 +1537,14 @@
    "slides": [
     {
      "image": "images/2027-01-15-cover-story.jpg",
-     "sha256": "7fd5f618f85b224919a36dc53ef74f4780fab8937e0d803d1eed9e41c02cebc4",
+     "sha256": "d1a08da9d6ec0eda79d307de3a2049a4e53dc6df90177035cc76e7b087b3af19",
      "event": null,
      "lists_events": [
+      "https://luma.com/spanish-76bo",
       "https://luma.com/spanish-e7u0"
      ],
      "video": "videos/2027-01-15-cover-story.mp4",
-     "video_sha256": "c626a18c64fdd04047979f69e44bdc334a590458b232d0b752e73c3f5f232256",
+     "video_sha256": "656324c7ada87a2437b67da1b4e943e5c0d04edac2f7b3e6900235d6c124fe36",
      "music": {
       "title": "Firulete",
       "performer": "Orquesta Típica Fresedo",
@@ -1462,10 +1556,39 @@
    ],
    "caption_lines": [],
    "events": {
+    "https://luma.com/spanish-76bo": "2027-01-19T19:30",
     "https://luma.com/spanish-e7u0": "2027-01-20T19:00"
    },
    "depends_on": "2027-01-15-carousel",
-   "fingerprint": "96dd2a725bfe8b0a82f832385ce754c966008c92b9e7af441c252b9a8f9aa776"
+   "fingerprint": "e8f1b884d610ca121a0994e1846083644f7a03d95cd5569005a3fe79818f0d42"
+  },
+  {
+   "id": "2027-01-19-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-01-18T21:00",
+   "slides": [
+    {
+     "image": "images/2027-01-19-patchwork-story.jpg",
+     "sha256": "89a356fb6c6b72cd99d6340ce80e2ce9dbe3fc6c0a12cd8a72653419a0fa0fde",
+     "event": "https://luma.com/spanish-76bo",
+     "video": "videos/2027-01-19-patchwork-story.mp4",
+     "video_sha256": "cb2e227bb8618121888a87690b8d5c92721b07f5c672f2e788aa82a66626c299",
+     "music": {
+      "title": "Viva México!",
+      "performer": "Banda de Policía de México",
+      "year": "1907",
+      "record": "Victor 62282",
+      "source": "https://www.loc.gov/item/jukebox-6627/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-76bo": "2027-01-19T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "a5762e6f35221e484749341575c38e5d9c1d289ea78c48ef852495375803d0be"
   },
   {
    "id": "2027-01-20-story",
@@ -1503,10 +1626,11 @@
    "slides": [
     {
      "image": "images/2027-01-22-cover.jpg",
-     "sha256": "05731406fe4d8d9d7c0a4a8c7d3ac02356d7031988b714889ff65b6a45866f89",
+     "sha256": "9e6be1f28b463ee31ea9afb14d42b1500575d7e8800fef8a238089dcc5951dd7",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-t0kn",
+      "https://luma.com/spanish-1cea",
       "https://luma.com/spanish-70uv"
      ]
     },
@@ -1514,6 +1638,11 @@
      "image": "images/2027-01-25-st-stephens-45.jpg",
      "sha256": "fe2b375254eb68af4475084e7b69729e61174c087d9c02af352e15857965b6bb",
      "event": "https://luma.com/spanish-t0kn"
+    },
+    {
+     "image": "images/2027-01-26-patchwork-45.jpg",
+     "sha256": "6dc5066244b93838b11364a4713bccf845a326c62c0a8dc78df84dabf3e5b0e4",
+     "event": "https://luma.com/spanish-1cea"
     },
     {
      "image": "images/2027-01-27-online-45.jpg",
@@ -1538,6 +1667,10 @@
      "event": "https://luma.com/spanish-t0kn"
     },
     {
+     "text": "Tue Jan 26 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-1cea"
+    },
+    {
      "text": "Wed Jan 27 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-70uv"
     },
@@ -1553,6 +1686,7 @@
    ],
    "events": {
     "https://luma.com/spanish-t0kn": "2027-01-25T19:00",
+    "https://luma.com/spanish-1cea": "2027-01-26T19:30",
     "https://luma.com/spanish-70uv": "2027-01-27T19:00"
    },
    "depends_on": null,
@@ -1563,7 +1697,7 @@
      "https://luma.com/spanish-t0kn"
     ]
    },
-   "fingerprint": "2698a7cc305067bf5db85498a540f9e2773d29cac2936d30f20a38694e2e5819"
+   "fingerprint": "8fca131a313326817b0ac895827747af64847c14083abf903b0ce7e3d4632727"
   },
   {
    "id": "2027-01-22-cover-story",
@@ -1573,14 +1707,15 @@
    "slides": [
     {
      "image": "images/2027-01-22-cover-story.jpg",
-     "sha256": "68ef69ccf59a53b87e9d316277d5e4191a5cf8e6221f0c3c017c017e61c0a0e2",
+     "sha256": "bc794aeb0f383b09c7cd5e132c475b9f750cfc0333dfb796379fcce29886e520",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-t0kn",
+      "https://luma.com/spanish-1cea",
       "https://luma.com/spanish-70uv"
      ],
      "video": "videos/2027-01-22-cover-story.mp4",
-     "video_sha256": "eba8885400d177633055852752be7b0bd72e4167425faf1888f652f4cccfa1f3",
+     "video_sha256": "191411e37826bb7d69f8803b828e9d40f4ef199feda13f4effd0af217edb29d7",
      "music": {
       "title": "No me mires",
       "performer": "Cuecas Chilenas",
@@ -1593,10 +1728,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-t0kn": "2027-01-25T19:00",
+    "https://luma.com/spanish-1cea": "2027-01-26T19:30",
     "https://luma.com/spanish-70uv": "2027-01-27T19:00"
    },
    "depends_on": "2027-01-22-carousel",
-   "fingerprint": "a3c24293c07cb7a0574518b5a15b9035c0f4c26e181f6ba91bb5d1e640580a8d"
+   "fingerprint": "820a9b7afbc5c186383af5d8498cfc80c631b666319ecfc5bb9c5e5d457234dc"
   },
   {
    "id": "2027-01-25-story",
@@ -1625,6 +1761,34 @@
    },
    "depends_on": null,
    "fingerprint": "5fd3892cc1b023415063094c817eced7cfb39f9958fef3ed2854662124537bc0"
+  },
+  {
+   "id": "2027-01-26-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-01-25T21:00",
+   "slides": [
+    {
+     "image": "images/2027-01-26-patchwork-story.jpg",
+     "sha256": "6044f8383951bcd9c8a8b5f92d93405668725ef469a4893a96cbf2cb30da23bd",
+     "event": "https://luma.com/spanish-1cea",
+     "video": "videos/2027-01-26-patchwork-story.mp4",
+     "video_sha256": "1daa023b0cc368fbfd0af50b57d7f7fe6ccf050d1f840b454ec97655555c4a31",
+     "music": {
+      "title": "Didi",
+      "performer": "Orquesta Argentina de Ferrer / Orquesta Típica Argentina Celestino",
+      "year": "1915",
+      "record": "Victor 67602",
+      "source": "https://www.loc.gov/item/jukebox-13073/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-1cea": "2027-01-26T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "cae08e57db53873177ca5292a9d5260ae9ebdce0a73d84048acc7b6da5babafa"
   },
   {
    "id": "2027-01-27-story",
@@ -1662,10 +1826,11 @@
    "slides": [
     {
      "image": "images/2027-01-29-cover.jpg",
-     "sha256": "a97cf5bf2abd51854846d8ba7433636a711d99bde6672dab9f9dd9aef3af482d",
+     "sha256": "d471c722feaa2109915396d64bf3c9c9ccc374187bf2939dea265426847d7a3e",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-m859",
+      "https://luma.com/spanish-wpt7",
       "https://luma.com/spanish-zu1n"
      ]
     },
@@ -1673,6 +1838,11 @@
      "image": "images/2027-02-01-st-stephens-45.jpg",
      "sha256": "f9f3d2cfff6f1b8ab98dd9e462108203a5c9d85054a8f4c9775787d1d6e61c85",
      "event": "https://luma.com/spanish-m859"
+    },
+    {
+     "image": "images/2027-02-02-patchwork-45.jpg",
+     "sha256": "ab2540168588d228b8fe21fe781bff52539a1bdca6b539479167076399cfe225",
+     "event": "https://luma.com/spanish-wpt7"
     },
     {
      "image": "images/2027-02-03-online-45.jpg",
@@ -1697,6 +1867,10 @@
      "event": "https://luma.com/spanish-m859"
     },
     {
+     "text": "Tue Feb 2 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-wpt7"
+    },
+    {
      "text": "Wed Feb 3 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-zu1n"
     },
@@ -1712,6 +1886,7 @@
    ],
    "events": {
     "https://luma.com/spanish-m859": "2027-02-01T19:00",
+    "https://luma.com/spanish-wpt7": "2027-02-02T19:30",
     "https://luma.com/spanish-zu1n": "2027-02-03T19:00"
    },
    "depends_on": null,
@@ -1722,7 +1897,7 @@
      "https://luma.com/spanish-m859"
     ]
    },
-   "fingerprint": "11282ad455a3053f13c0a7233a81562229070896e7f4ef111009878b2a06dd2d"
+   "fingerprint": "32552a573698788d12ead710a0026e6ea02933b268f1ea9eb6806d011e808167"
   },
   {
    "id": "2027-01-29-cover-story",
@@ -1732,14 +1907,15 @@
    "slides": [
     {
      "image": "images/2027-01-29-cover-story.jpg",
-     "sha256": "7cfd31023b1b3b9f7c031a6080bfffd52a8db73d374fe75466df5bb67c14813a",
+     "sha256": "80fd289655badf433863c8a357381e39156080145421ebc9ff565fed8c12d070",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-m859",
+      "https://luma.com/spanish-wpt7",
       "https://luma.com/spanish-zu1n"
      ],
      "video": "videos/2027-01-29-cover-story.mp4",
-     "video_sha256": "f0d54add02b9c54a727c2845c6010ea0b1d59a7c88534919fc4759ddc12c248f",
+     "video_sha256": "993749ca1fed8b7679a6733232dd3e6d8212414f8b7d74db35d44fd7e4fcdb16",
      "music": {
       "title": "Lejos del país",
       "performer": "Miguel Roldán / Octaviano Yañes",
@@ -1752,10 +1928,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-m859": "2027-02-01T19:00",
+    "https://luma.com/spanish-wpt7": "2027-02-02T19:30",
     "https://luma.com/spanish-zu1n": "2027-02-03T19:00"
    },
    "depends_on": "2027-01-29-carousel",
-   "fingerprint": "f9d3a6ff124d6e067a61fd2bc7fe0044f5a9fdf65bf305ac0e3ee7ac1237effc"
+   "fingerprint": "950c99124c90246d9a21002f8fff072d7d7d38650eb39a58246e798f6af0aca5"
   },
   {
    "id": "2027-02-01-story",
@@ -1784,6 +1961,34 @@
    },
    "depends_on": null,
    "fingerprint": "e32f1f93fe1115ccfc2a9aca9798e6a335ccb4014bcce685c3ffb31986ff0ca2"
+  },
+  {
+   "id": "2027-02-02-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-02-01T21:00",
+   "slides": [
+    {
+     "image": "images/2027-02-02-patchwork-story.jpg",
+     "sha256": "c77f34c92d1eef04544d86fdcb563eb98d86623e48070900c3498d3255842448",
+     "event": "https://luma.com/spanish-wpt7",
+     "video": "videos/2027-02-02-patchwork-story.mp4",
+     "video_sha256": "a542d4ad44e91d8600305aacf6d28db291b36584ed5187dcea028adcea885700",
+     "music": {
+      "title": "El cocotero",
+      "performer": "Orquesta de Enrique Peña",
+      "year": "1909",
+      "record": "Victor 62228",
+      "source": "https://www.loc.gov/item/jukebox-243877/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-wpt7": "2027-02-02T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "0ab35e7d5fbe6e658e21bb7a42848f19a5c9939d5784811bfb2fd70872f24166"
   },
   {
    "id": "2027-02-03-story",
@@ -1821,10 +2026,11 @@
    "slides": [
     {
      "image": "images/2027-02-05-cover.jpg",
-     "sha256": "3eed13cc85921d9772c1696aa63ba97898f472b2d6480203d7562105abc1ca63",
+     "sha256": "e9421cb19c86dc878c0374910b7861fe790e3aba010d5a397ad474cf61f3a8a3",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-uvdf",
+      "https://luma.com/spanish-qo8j",
       "https://luma.com/spanish-ubqf"
      ]
     },
@@ -1832,6 +2038,11 @@
      "image": "images/2027-02-08-st-stephens-45.jpg",
      "sha256": "1cda1103d8baa4d6eb2246f42c4106c17058d046d0cf011f78b3864e21944cf6",
      "event": "https://luma.com/spanish-uvdf"
+    },
+    {
+     "image": "images/2027-02-09-patchwork-45.jpg",
+     "sha256": "b3babce0ac720d3b4f3c1977c6d6c50987db2ec8fde0da3f9be659e4c1e3c656",
+     "event": "https://luma.com/spanish-qo8j"
     },
     {
      "image": "images/2027-02-10-online-45.jpg",
@@ -1856,6 +2067,10 @@
      "event": "https://luma.com/spanish-uvdf"
     },
     {
+     "text": "Tue Feb 9 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-qo8j"
+    },
+    {
      "text": "Wed Feb 10 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-ubqf"
     },
@@ -1871,6 +2086,7 @@
    ],
    "events": {
     "https://luma.com/spanish-uvdf": "2027-02-08T19:00",
+    "https://luma.com/spanish-qo8j": "2027-02-09T19:30",
     "https://luma.com/spanish-ubqf": "2027-02-10T19:00"
    },
    "depends_on": null,
@@ -1881,7 +2097,7 @@
      "https://luma.com/spanish-uvdf"
     ]
    },
-   "fingerprint": "da90240e2e53f00cf5f30d50691b571d376002b789baf197793e3b284f1c4361"
+   "fingerprint": "0319e158079ac0c22911a5c95575dec15dca80aa5f008eda9a037238e32d50e9"
   },
   {
    "id": "2027-02-05-cover-story",
@@ -1891,14 +2107,15 @@
    "slides": [
     {
      "image": "images/2027-02-05-cover-story.jpg",
-     "sha256": "9f307d2fe361661c49c30df0ee21dc94888d0939d05cbf1454bf17a33f93d4fb",
+     "sha256": "3f6cc2f253d8da6e05dce9bade0bf5b8f19d0bcab69ea27f520145acf0dd445a",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-uvdf",
+      "https://luma.com/spanish-qo8j",
       "https://luma.com/spanish-ubqf"
      ],
      "video": "videos/2027-02-05-cover-story.mp4",
-     "video_sha256": "65064d218c5033eb1d4dd7402b35eedacec3937b4dc06241e49daf431c8d13d4",
+     "video_sha256": "c9691ecd68761e5bfaeb8a7ee7d0842db246f75d4d3b540497d96867f8d0166f",
      "music": {
       "title": "Zapateo cubano",
       "performer": "Tomás Ramos",
@@ -1911,10 +2128,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-uvdf": "2027-02-08T19:00",
+    "https://luma.com/spanish-qo8j": "2027-02-09T19:30",
     "https://luma.com/spanish-ubqf": "2027-02-10T19:00"
    },
    "depends_on": "2027-02-05-carousel",
-   "fingerprint": "2e07cbbb4cf0276671328d0bfdbb3e6d8787cc0ae3322deb8c6fede1e64d9276"
+   "fingerprint": "f2379b27d9b34deff41caa4b00ea24f8b8ee2f155df687044f59b55e0b706e66"
   },
   {
    "id": "2027-02-08-story",
@@ -1943,6 +2161,34 @@
    },
    "depends_on": null,
    "fingerprint": "e6c37a3ae3ccb18b7de7f04d2ca9f7702adb6a2f5f549d77eaa25eeb7287397e"
+  },
+  {
+   "id": "2027-02-09-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-02-08T21:00",
+   "slides": [
+    {
+     "image": "images/2027-02-09-patchwork-story.jpg",
+     "sha256": "9bc67add39cb677320ba3532fe2d21ee44230d235373707526f674164d7429a6",
+     "event": "https://luma.com/spanish-qo8j",
+     "video": "videos/2027-02-09-patchwork-story.mp4",
+     "video_sha256": "acd656853b3a6cb1f8078f009475dcc830a4c47af2c7f31eabbeded9d52c23c4",
+     "music": {
+      "title": "Em ti pensando",
+      "performer": "Terceto \"Fitinhas da Cidade Nova\"",
+      "year": "1912",
+      "record": "Victor 69249",
+      "source": "https://www.loc.gov/item/jukebox-307157/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-qo8j": "2027-02-09T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "f708c2ea1025b724c941dda7f1ccef72cf7b5305f2f0b6db6e3aa2c43388f567"
   },
   {
    "id": "2027-02-10-story",
@@ -1975,16 +2221,22 @@
   {
    "id": "2027-02-12-carousel",
    "kind": "carousel",
-   "what": "Weekly carousel: Feb 17",
+   "what": "Weekly carousel: Feb 16–17",
    "post_at": "2027-02-12T09:00",
    "slides": [
     {
      "image": "images/2027-02-12-cover.jpg",
-     "sha256": "fd13fe13bb7546c6cecd810ccb18aa8c4a768dda88409c86f09ec13a2d4ccdaa",
+     "sha256": "43183a1b3c07958642be2e2be3a8421ba9be9da85a3eb06229f01d1d519eaf07",
      "event": null,
      "lists_events": [
+      "https://luma.com/spanish-he54",
       "https://luma.com/spanish-w8l2"
      ]
+    },
+    {
+     "image": "images/2027-02-16-patchwork-45.jpg",
+     "sha256": "b431f13abe3f3edf8473fe74c9cb754e22c941bf724d7597f633a4b7806ddd6b",
+     "event": "https://luma.com/spanish-he54"
     },
     {
      "image": "images/2027-02-17-online-45.jpg",
@@ -2003,6 +2255,10 @@
     },
     {
      "text": ""
+    },
+    {
+     "text": "Tue Feb 16 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-he54"
     },
     {
      "text": "Wed Feb 17 · 7:00–7:45 PM · Online on Zoom",
@@ -2025,10 +2281,11 @@
     }
    ],
    "events": {
+    "https://luma.com/spanish-he54": "2027-02-16T19:30",
     "https://luma.com/spanish-w8l2": "2027-02-17T19:00"
    },
    "depends_on": null,
-   "fingerprint": "7eac3281e508b1897a4f4f8666c2d63de00a0722cd9a89fa8c7fdde2364afd6d"
+   "fingerprint": "925ca40a94f8fe79307158fa76ba4caee6f6597e3d90297def1e62e1dc384b14"
   },
   {
    "id": "2027-02-12-cover-story",
@@ -2038,13 +2295,14 @@
    "slides": [
     {
      "image": "images/2027-02-12-cover-story.jpg",
-     "sha256": "7ace3b9df7081de36a8b7b9163167f1540ec4ccf290abfec008486cf614cef88",
+     "sha256": "f4869dfd25895122767b2923d64c8ed606970c6bf644ff5d11c30261d7f92030",
      "event": null,
      "lists_events": [
+      "https://luma.com/spanish-he54",
       "https://luma.com/spanish-w8l2"
      ],
      "video": "videos/2027-02-12-cover-story.mp4",
-     "video_sha256": "1c0db5838c1f27715a09cdc0d8403c80e9ec8db53736630126f08c3cf2704965",
+     "video_sha256": "bba3bc915e2c02d394bf9123f5f52156e92609f1f0bddca34308dacbe1668af2",
      "music": {
       "title": "Tres danzas mexicanas",
       "performer": "Trío Arriaga",
@@ -2056,10 +2314,39 @@
    ],
    "caption_lines": [],
    "events": {
+    "https://luma.com/spanish-he54": "2027-02-16T19:30",
     "https://luma.com/spanish-w8l2": "2027-02-17T19:00"
    },
    "depends_on": "2027-02-12-carousel",
-   "fingerprint": "ce9cf375b240cad547ae555620a504144b8feca0feca26189fc2b99986d7b226"
+   "fingerprint": "94f11e176e6b7f185762140e5b42125d3cc8f5d053d38b2c9eaf154a8a32fef2"
+  },
+  {
+   "id": "2027-02-16-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-02-15T21:00",
+   "slides": [
+    {
+     "image": "images/2027-02-16-patchwork-story.jpg",
+     "sha256": "a0ee45cf5979108b2fb3831cc63b0a896112db07e18d639743f1d80a9c001248",
+     "event": "https://luma.com/spanish-he54",
+     "video": "videos/2027-02-16-patchwork-story.mp4",
+     "video_sha256": "7c80012f76467d22eb9cea72ea29a06ef2c630629670d844df86cb454220a22d",
+     "music": {
+      "title": "¡Qué delicia!",
+      "performer": "Terceto Sánchez-Calvó",
+      "year": "1913",
+      "record": "Victor 65884",
+      "source": "https://www.loc.gov/item/jukebox-8892/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-he54": "2027-02-16T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "ce8b0b00e3921fccfa5fbbd870df978b10b44acd961e49928d6cf68abeaa0a64"
   },
   {
    "id": "2027-02-17-story",
@@ -2097,10 +2384,11 @@
    "slides": [
     {
      "image": "images/2027-02-19-cover.jpg",
-     "sha256": "2c4844ede43a55683fa78064430c77163f38d71d28b3968c20f9b6d390f89393",
+     "sha256": "f1926cf67aa19879bb3b6f36837631c1f1271b6de74dd61692da54a187e8a8f2",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-xows",
+      "https://luma.com/spanish-5pvu",
       "https://luma.com/spanish-34s7"
      ]
     },
@@ -2108,6 +2396,11 @@
      "image": "images/2027-02-22-st-stephens-45.jpg",
      "sha256": "b3724c23bf947c98c8ad1f6d7f1beb9035e9299cb251d724db239c31e6d67eef",
      "event": "https://luma.com/spanish-xows"
+    },
+    {
+     "image": "images/2027-02-23-patchwork-45.jpg",
+     "sha256": "95d0e1f8ba52678f8293262e2c4d631cc0c17097ad64e1a7bcd6c910f4a9aabb",
+     "event": "https://luma.com/spanish-5pvu"
     },
     {
      "image": "images/2027-02-24-online-45.jpg",
@@ -2132,6 +2425,10 @@
      "event": "https://luma.com/spanish-xows"
     },
     {
+     "text": "Tue Feb 23 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-5pvu"
+    },
+    {
      "text": "Wed Feb 24 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-34s7"
     },
@@ -2147,6 +2444,7 @@
    ],
    "events": {
     "https://luma.com/spanish-xows": "2027-02-22T19:00",
+    "https://luma.com/spanish-5pvu": "2027-02-23T19:30",
     "https://luma.com/spanish-34s7": "2027-02-24T19:00"
    },
    "depends_on": null,
@@ -2157,7 +2455,7 @@
      "https://luma.com/spanish-xows"
     ]
    },
-   "fingerprint": "ada4d9a54cb78f251e7b907b5d8a950057ec1145d002ed15fca056f47b0ad324"
+   "fingerprint": "e42edd0bdbe3ddb98cccffc9ac787db6b3cb86c21bf7c4a1d8b01d344dde0242"
   },
   {
    "id": "2027-02-19-cover-story",
@@ -2167,14 +2465,15 @@
    "slides": [
     {
      "image": "images/2027-02-19-cover-story.jpg",
-     "sha256": "fd8bf614fcc1c1b7da353d97a35c1ccf754b0c226affdc4e255d859579586e6b",
+     "sha256": "07e62c6669bb5e6875f731d65c7b26acf2ab1ea508cdb671b2b5e4a4aa8f6639",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-xows",
+      "https://luma.com/spanish-5pvu",
       "https://luma.com/spanish-34s7"
      ],
      "video": "videos/2027-02-19-cover-story.mp4",
-     "video_sha256": "8cb43fe112e24265daea500af5af72264bbccedc19c0cac9938b736f98382b92",
+     "video_sha256": "9ddb54ccc4803a990d1439ad976f00f60eecf6c450ff551a9c3729a8978fb4ab",
      "music": {
       "title": "Deserto do meu peito",
       "performer": "Oscar Veiga",
@@ -2187,10 +2486,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-xows": "2027-02-22T19:00",
+    "https://luma.com/spanish-5pvu": "2027-02-23T19:30",
     "https://luma.com/spanish-34s7": "2027-02-24T19:00"
    },
    "depends_on": "2027-02-19-carousel",
-   "fingerprint": "e6b81ac5168a418644f01632e2bf68d945c5e1158aa5b690c25163a227bd6769"
+   "fingerprint": "6694dfefa29ed339a67ca78a369edb4e1a865123b501b9f0703821525f6ee1b4"
   },
   {
    "id": "2027-02-22-story",
@@ -2219,6 +2519,34 @@
    },
    "depends_on": null,
    "fingerprint": "2d3e34fbd4a1d6f0ffcd6537c59e7e096f7790ed8357b949ec9842ac1b3e3f97"
+  },
+  {
+   "id": "2027-02-23-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-02-22T21:00",
+   "slides": [
+    {
+     "image": "images/2027-02-23-patchwork-story.jpg",
+     "sha256": "0031c54d76b7946e39b174ab2de38f1d6dd53d43f37cb4cbc666cb452bf70748",
+     "event": "https://luma.com/spanish-5pvu",
+     "video": "videos/2027-02-23-patchwork-story.mp4",
+     "video_sha256": "e1920b994f869d318766620ad24e3d0152a1954a0181bd379760e199c2575827",
+     "music": {
+      "title": "Las Isabelas",
+      "performer": "Estudiantina Chalaca",
+      "year": "1913",
+      "record": "Victor 67002",
+      "source": "https://www.loc.gov/item/jukebox-8708/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-5pvu": "2027-02-23T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "8158d3c3aae383df2508fa963b0e94c0ebed8043d3abe06b8c6b20093d28f6c1"
   },
   {
    "id": "2027-02-24-story",
@@ -2256,10 +2584,11 @@
    "slides": [
     {
      "image": "images/2027-02-26-cover.jpg",
-     "sha256": "676307ff7daab7ce2ce85c9c4867234d58e69ae5c505fd954f5ec0f191a243f3",
+     "sha256": "abf0a67959ff4c5cfea7558c4a0a52436c04dffd287b3d8ef11dee3c7cb43970",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-rf90",
+      "https://luma.com/spanish-m276",
       "https://luma.com/spanish-92b3"
      ]
     },
@@ -2267,6 +2596,11 @@
      "image": "images/2027-03-01-st-stephens-45.jpg",
      "sha256": "0f46a6f956348d1c0782a089611447da65c0b199853d3054d2ea7fde4102e55e",
      "event": "https://luma.com/spanish-rf90"
+    },
+    {
+     "image": "images/2027-03-02-patchwork-45.jpg",
+     "sha256": "34ef81d304ccb4198c6904cb2bce784f9b29e8a1ba6db0171701df8e79230be3",
+     "event": "https://luma.com/spanish-m276"
     },
     {
      "image": "images/2027-03-03-online-45.jpg",
@@ -2291,6 +2625,10 @@
      "event": "https://luma.com/spanish-rf90"
     },
     {
+     "text": "Tue Mar 2 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-m276"
+    },
+    {
      "text": "Wed Mar 3 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-92b3"
     },
@@ -2306,6 +2644,7 @@
    ],
    "events": {
     "https://luma.com/spanish-rf90": "2027-03-01T19:00",
+    "https://luma.com/spanish-m276": "2027-03-02T19:30",
     "https://luma.com/spanish-92b3": "2027-03-03T19:00"
    },
    "depends_on": null,
@@ -2316,7 +2655,7 @@
      "https://luma.com/spanish-rf90"
     ]
    },
-   "fingerprint": "680fd27aaf10b8a7b9d803f389ce319e4527bdac49c3a9eabbd9a108f9453da1"
+   "fingerprint": "3b8b35098b7625a161386994430c18b31ec7dae8f2b4799296bbbecb7e6dc22e"
   },
   {
    "id": "2027-02-26-cover-story",
@@ -2326,14 +2665,15 @@
    "slides": [
     {
      "image": "images/2027-02-26-cover-story.jpg",
-     "sha256": "774155d223230a2240c1af55934442e586f2f30a2a5b990941d4988e793e4d1e",
+     "sha256": "af313d2ff1784baca7c39c7b613fc184d2ca63c344249592a57806727138a712",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-rf90",
+      "https://luma.com/spanish-m276",
       "https://luma.com/spanish-92b3"
      ],
      "video": "videos/2027-02-26-cover-story.mp4",
-     "video_sha256": "07ba2fb27e7017d4abd17f427f384e6010f6eeb2ba273d2e5026047490c2fcd1",
+     "video_sha256": "d747ed335df088ba70aa90f5bf7057d56893f97b650b99efdd11bacb0d50368a",
      "music": {
       "title": "No te olvidaré",
       "performer": "Trío Silva",
@@ -2346,10 +2686,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-rf90": "2027-03-01T19:00",
+    "https://luma.com/spanish-m276": "2027-03-02T19:30",
     "https://luma.com/spanish-92b3": "2027-03-03T19:00"
    },
    "depends_on": "2027-02-26-carousel",
-   "fingerprint": "383b20dee403d03d2bf8bcf2c4b12c9af766165d77adbb44f07baa9866bc6154"
+   "fingerprint": "dd319789e77552518be223bf69040537723142fbad4ea52840b5e946a6325be4"
   },
   {
    "id": "2027-03-01-story",
@@ -2378,6 +2719,34 @@
    },
    "depends_on": null,
    "fingerprint": "2daa5357411e66a7b5ed0576935544493e43ef0f2c316b6c0f9108dc76cedd72"
+  },
+  {
+   "id": "2027-03-02-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-03-01T21:00",
+   "slides": [
+    {
+     "image": "images/2027-03-02-patchwork-story.jpg",
+     "sha256": "6798ee0bde0b61bd4b99366d670754921bb1972f9214f6a4698e0e893ec43139",
+     "event": "https://luma.com/spanish-m276",
+     "video": "videos/2027-03-02-patchwork-story.mp4",
+     "video_sha256": "5fc9a307a928fa0147e00b4a39be47be5fee26659e2d6a4e40f013564d9c1c4c",
+     "music": {
+      "title": "Chicha de Curacaví",
+      "performer": "Cuecas Chilenas",
+      "year": "1917",
+      "record": "Victor 72033",
+      "source": "https://www.loc.gov/item/jukebox-191874/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-m276": "2027-03-02T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "71a34e4eea3fd259062b91dd767b2653fdcc2a411c97f7e1c5d274e079ef6df8"
   },
   {
    "id": "2027-03-03-story",
@@ -2415,10 +2784,11 @@
    "slides": [
     {
      "image": "images/2027-03-05-cover.jpg",
-     "sha256": "50877891cfadda3b65f33a5b869ba9cdc41feb61591db4f8c571a4e5b3582242",
+     "sha256": "96a03aa800f2aec0d3b47cf9c29dbe4c4a75a863e0490116726529f4e91d8225",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-2nxq",
+      "https://luma.com/spanish-23ny",
       "https://luma.com/spanish-bsma"
      ]
     },
@@ -2426,6 +2796,11 @@
      "image": "images/2027-03-08-st-stephens-45.jpg",
      "sha256": "25319f6c4159081ed78057c3c75ef25472a0413ba730803b65bb50876c6402e6",
      "event": "https://luma.com/spanish-2nxq"
+    },
+    {
+     "image": "images/2027-03-09-patchwork-45.jpg",
+     "sha256": "a9de6036a39c8eb106fc86131e31749687d2c3e36aea4514d0501bacf299ef62",
+     "event": "https://luma.com/spanish-23ny"
     },
     {
      "image": "images/2027-03-10-online-45.jpg",
@@ -2450,6 +2825,10 @@
      "event": "https://luma.com/spanish-2nxq"
     },
     {
+     "text": "Tue Mar 9 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-23ny"
+    },
+    {
      "text": "Wed Mar 10 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-bsma"
     },
@@ -2465,6 +2844,7 @@
    ],
    "events": {
     "https://luma.com/spanish-2nxq": "2027-03-08T19:00",
+    "https://luma.com/spanish-23ny": "2027-03-09T19:30",
     "https://luma.com/spanish-bsma": "2027-03-10T19:00"
    },
    "depends_on": null,
@@ -2475,7 +2855,7 @@
      "https://luma.com/spanish-2nxq"
     ]
    },
-   "fingerprint": "6922073bd90545a4162e76f31137aebee09ef9e3501a1e2118c89d1b92437a8d"
+   "fingerprint": "d633e1f5c34fa8ca586c7fcc60ff5723940ab8eeaa61e86dbe8245626c58cddf"
   },
   {
    "id": "2027-03-05-cover-story",
@@ -2485,14 +2865,15 @@
    "slides": [
     {
      "image": "images/2027-03-05-cover-story.jpg",
-     "sha256": "d00ba3353124abee3a12b8db9e9ea305787be8ab6999b42d5c101cf550291649",
+     "sha256": "9171456bad53c512f731145df255c1be86e6ea1d08b7b6d00f24be0bf2d4c7e6",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-2nxq",
+      "https://luma.com/spanish-23ny",
       "https://luma.com/spanish-bsma"
      ],
      "video": "videos/2027-03-05-cover-story.mp4",
-     "video_sha256": "bde847804f56ed6d6ffc8394bbbe0109fbcca01eb62c62e9057c1db481876aa8",
+     "video_sha256": "01415a2bbee32d45b05a0748dc9aaa5a0a8e0000075c8c3b15cd9dcefe2a682a",
      "music": {
       "title": "Polka mexicana",
       "performer": "Banda de Artillería de México",
@@ -2505,10 +2886,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-2nxq": "2027-03-08T19:00",
+    "https://luma.com/spanish-23ny": "2027-03-09T19:30",
     "https://luma.com/spanish-bsma": "2027-03-10T19:00"
    },
    "depends_on": "2027-03-05-carousel",
-   "fingerprint": "b35c13ca0d6be629f69dced72c3b0c7123009aa07aa2ab4e6cda6cdafc74e1ce"
+   "fingerprint": "adf9807aaf154ff12e58679eb31e8eb536c5f75614374ffc78748e4526f63442"
   },
   {
    "id": "2027-03-08-story",
@@ -2537,6 +2919,34 @@
    },
    "depends_on": null,
    "fingerprint": "47ae7441d003fcb5887386e578f9ed384957fe89f080be0f94c33cec6ddeb508"
+  },
+  {
+   "id": "2027-03-09-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-03-08T21:00",
+   "slides": [
+    {
+     "image": "images/2027-03-09-patchwork-story.jpg",
+     "sha256": "4339fc5c4b2d91eea0c40dd2523e504f64959791ae812a3667de84f15f44070b",
+     "event": "https://luma.com/spanish-23ny",
+     "video": "videos/2027-03-09-patchwork-story.mp4",
+     "video_sha256": "73db5cfbf49f8bd2ee00ec711c8965862abd64a5b8252fdaeb9ee28b71ae0bbc",
+     "music": {
+      "title": "Paisano",
+      "performer": "Manuel Jesús (El Cieguito) Calle",
+      "year": "1917",
+      "record": "Victor 72442",
+      "source": "https://www.loc.gov/item/jukebox-200379/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-23ny": "2027-03-09T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "7b2d3868b5dfd76eeefd188ccc1279ad51837886b9fd62a8dd72bd35af1440e7"
   },
   {
    "id": "2027-03-10-story",
@@ -2574,10 +2984,11 @@
    "slides": [
     {
      "image": "images/2027-03-12-cover.jpg",
-     "sha256": "a8d89058176e109d8961b37a3d65c232ecc9104c374f6d1ffa2aec524ed3e487",
+     "sha256": "c949149690f881a16129c00336b62211ae2be269676f5ad86c7f0a9ee917f8d5",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-le12",
+      "https://luma.com/spanish-6gje",
       "https://luma.com/spanish-bz0m"
      ]
     },
@@ -2585,6 +2996,11 @@
      "image": "images/2027-03-15-st-stephens-45.jpg",
      "sha256": "450760988d4832411d3c9e046499cd868d9133a5da6e863ec64837fe612f7733",
      "event": "https://luma.com/spanish-le12"
+    },
+    {
+     "image": "images/2027-03-16-patchwork-45.jpg",
+     "sha256": "d6fb700af07fc43f80bdf77df8dc008258f6b6bafc42b8cb288c68abf526f50d",
+     "event": "https://luma.com/spanish-6gje"
     },
     {
      "image": "images/2027-03-17-online-45.jpg",
@@ -2609,6 +3025,10 @@
      "event": "https://luma.com/spanish-le12"
     },
     {
+     "text": "Tue Mar 16 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-6gje"
+    },
+    {
      "text": "Wed Mar 17 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-bz0m"
     },
@@ -2624,6 +3044,7 @@
    ],
    "events": {
     "https://luma.com/spanish-le12": "2027-03-15T19:00",
+    "https://luma.com/spanish-6gje": "2027-03-16T19:30",
     "https://luma.com/spanish-bz0m": "2027-03-17T19:00"
    },
    "depends_on": null,
@@ -2634,7 +3055,7 @@
      "https://luma.com/spanish-le12"
     ]
    },
-   "fingerprint": "08fd8d059c5047d2ebbdd47c5917b4b6af9dc5bf9c6c97b800f579793af3e601"
+   "fingerprint": "2bae8d8400fbfd9521eb078eacfa16b0c0515e7ec63e4a0c7de70771e81db0ae"
   },
   {
    "id": "2027-03-12-cover-story",
@@ -2644,14 +3065,15 @@
    "slides": [
     {
      "image": "images/2027-03-12-cover-story.jpg",
-     "sha256": "bfed2969765f22402726565c978f297584c2e895ab6e7398c63e3c8aa8cd04ae",
+     "sha256": "91ef29f82e5cae778f26eaac81994968b2829dd2b6f8afcf0c8ab36d0ee70627",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-le12",
+      "https://luma.com/spanish-6gje",
       "https://luma.com/spanish-bz0m"
      ],
      "video": "videos/2027-03-12-cover-story.mp4",
-     "video_sha256": "97aa778d11ae8a85a59bfe7beb47cd8c9458b0141cfc315dbc5e0d1cdea816e4",
+     "video_sha256": "2031a7788027b22be0bf2500766d9296c04239336cbcc659295abdd0aff3bdbc",
      "music": {
       "title": "Novia manzanillera",
       "performer": "Cuarteto Cruz",
@@ -2664,10 +3086,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-le12": "2027-03-15T19:00",
+    "https://luma.com/spanish-6gje": "2027-03-16T19:30",
     "https://luma.com/spanish-bz0m": "2027-03-17T19:00"
    },
    "depends_on": "2027-03-12-carousel",
-   "fingerprint": "b8335685b1ac759710153a693bb2322a17bb5c98f9321e48f68067ce81699525"
+   "fingerprint": "3cce48f1c87418c63478cc4829505e20113bd107c4cac0e9997a4aa349a80e6a"
   },
   {
    "id": "2027-03-15-story",
@@ -2696,6 +3119,34 @@
    },
    "depends_on": null,
    "fingerprint": "47c65eb34f760256c0bf40406ee8ff427a55bb142ec2de2f5e5e0a56b2d504e0"
+  },
+  {
+   "id": "2027-03-16-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-03-15T21:00",
+   "slides": [
+    {
+     "image": "images/2027-03-16-patchwork-story.jpg",
+     "sha256": "085da32746917283d993a298ea8af1980e68baa88fef3cf2a58c0d16378a0c7a",
+     "event": "https://luma.com/spanish-6gje",
+     "video": "videos/2027-03-16-patchwork-story.mp4",
+     "video_sha256": "a1b6831cb8ba8f95b887dc637bac628ba36546cc0fb3e85b26a397a3069e5a1a",
+     "music": {
+      "title": "México alegre",
+      "performer": "Banda de Policía de México",
+      "year": "1910",
+      "record": "Victor 63788",
+      "source": "https://www.loc.gov/item/jukebox-9079/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-6gje": "2027-03-16T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "5f4ad9d1f70721062e397f5268b24684ea50bd4c263932585f4e429c92fb6b9a"
   },
   {
    "id": "2027-03-17-story",
@@ -2733,10 +3184,11 @@
    "slides": [
     {
      "image": "images/2027-03-19-cover.jpg",
-     "sha256": "c06299268aaa77ded04d888f0a5b6c01453fa81e70aa03ad95a78d6395e86ba2",
+     "sha256": "6a1a776de84615d3eed0ade24a59f985151f42b3bcd4c9291748021cdfdf9788",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-4ahs",
+      "https://luma.com/spanish-mikz",
       "https://luma.com/spanish-2zd7"
      ]
     },
@@ -2744,6 +3196,11 @@
      "image": "images/2027-03-22-st-stephens-45.jpg",
      "sha256": "953111292259a245fbff26f33bb2d496eea6371f49a4ee54787abe496eb27f31",
      "event": "https://luma.com/spanish-4ahs"
+    },
+    {
+     "image": "images/2027-03-23-patchwork-45.jpg",
+     "sha256": "cbd86acc93da1db55d238f92fd59cc88f57cdb1be2d139538ed68d2d7e52d2d1",
+     "event": "https://luma.com/spanish-mikz"
     },
     {
      "image": "images/2027-03-24-online-45.jpg",
@@ -2768,6 +3225,10 @@
      "event": "https://luma.com/spanish-4ahs"
     },
     {
+     "text": "Tue Mar 23 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-mikz"
+    },
+    {
      "text": "Wed Mar 24 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-2zd7"
     },
@@ -2783,6 +3244,7 @@
    ],
    "events": {
     "https://luma.com/spanish-4ahs": "2027-03-22T19:00",
+    "https://luma.com/spanish-mikz": "2027-03-23T19:30",
     "https://luma.com/spanish-2zd7": "2027-03-24T19:00"
    },
    "depends_on": null,
@@ -2793,7 +3255,7 @@
      "https://luma.com/spanish-4ahs"
     ]
    },
-   "fingerprint": "78e1f3b10800fed2a04e8eb19062eac7b46a2fb7e78130c5ff8a5fde3f2ee8dd"
+   "fingerprint": "90bd52aa8fc5ddda5a5897030d3028f4a1854f7e0dd614da042686077a262c7a"
   },
   {
    "id": "2027-03-19-cover-story",
@@ -2803,14 +3265,15 @@
    "slides": [
     {
      "image": "images/2027-03-19-cover-story.jpg",
-     "sha256": "80bb0a2d56111e8c052f56ceba924989e4b8e2484b3c9799b5ac6c03070ed453",
+     "sha256": "d32bdea51084e4392ed9090f1c9caa66bef5ae42e89b7cae7bc4e0602c4ca966",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-4ahs",
+      "https://luma.com/spanish-mikz",
       "https://luma.com/spanish-2zd7"
      ],
      "video": "videos/2027-03-19-cover-story.mp4",
-     "video_sha256": "a696e631cdc3b678ec6de5f6a2ee567e27440956d33d93065ee68b76fd62b837",
+     "video_sha256": "5f355734f4c39722a28fc0218b4f5a8791f2b459a46bd0e5d77553c952a158da",
      "music": {
       "title": "Magdalena",
       "performer": "Orquesta Mexicana",
@@ -2823,10 +3286,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-4ahs": "2027-03-22T19:00",
+    "https://luma.com/spanish-mikz": "2027-03-23T19:30",
     "https://luma.com/spanish-2zd7": "2027-03-24T19:00"
    },
    "depends_on": "2027-03-19-carousel",
-   "fingerprint": "166daf967ebd2cc3f2ba08ed3ed1babf8a5e8ff9e833bb9cdf454d49e7c2a14c"
+   "fingerprint": "09fa43527253bbb196822ace74d65d0a9a76526f412a549db99740bdb03d5e55"
   },
   {
    "id": "2027-03-22-story",
@@ -2855,6 +3319,34 @@
    },
    "depends_on": null,
    "fingerprint": "822d6d9f175ee2447767335478a6721de32670f63107f432c91979c2e7eeac62"
+  },
+  {
+   "id": "2027-03-23-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-03-22T21:00",
+   "slides": [
+    {
+     "image": "images/2027-03-23-patchwork-story.jpg",
+     "sha256": "c55da4eff6b89beb8b8baddd4fa05f2817fc372497cf33becf7fc02050814439",
+     "event": "https://luma.com/spanish-mikz",
+     "video": "videos/2027-03-23-patchwork-story.mp4",
+     "video_sha256": "b5e1d5d90f67f852c94859faf9bad3c51296194aab1cb2c7157a5bd863d98fc5",
+     "music": {
+      "title": "Apriétame",
+      "performer": "Orquesta Típica Venezolana",
+      "year": "1917",
+      "record": "Victor 72691",
+      "source": "https://www.loc.gov/item/jukebox-191680/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-mikz": "2027-03-23T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "9424fdd054f625db093dc34aaa581fac06cf9484276c25e1c3d73c8a783fdb82"
   },
   {
    "id": "2027-03-24-story",
@@ -2892,10 +3384,11 @@
    "slides": [
     {
      "image": "images/2027-03-26-cover.jpg",
-     "sha256": "0f03b10f37678bac13fc1b9e5e16d2d830047b43fc0dbede05bc98a8d46c5127",
+     "sha256": "4d8e67dfc9e05c3739d61556cc0582ea33545a763f6e07e640050dd96ecc92cb",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-ovn1",
+      "https://luma.com/spanish-z959",
       "https://luma.com/spanish-nwef"
      ]
     },
@@ -2903,6 +3396,11 @@
      "image": "images/2027-03-29-st-stephens-45.jpg",
      "sha256": "543480a7f8abc02eee76de75d47f53542740d8f2056b6664de84ed43fea8cefa",
      "event": "https://luma.com/spanish-ovn1"
+    },
+    {
+     "image": "images/2027-03-30-patchwork-45.jpg",
+     "sha256": "99fbab1350a14e168663e6b534dc89e8af26a3b7aac20247cdbf251d14d02bf4",
+     "event": "https://luma.com/spanish-z959"
     },
     {
      "image": "images/2027-03-31-online-45.jpg",
@@ -2927,6 +3425,10 @@
      "event": "https://luma.com/spanish-ovn1"
     },
     {
+     "text": "Tue Mar 30 · 7:30–9:00 PM · Patchwork (@patchwork.dc), 1901 18th St NW (at T St)",
+     "event": "https://luma.com/spanish-z959"
+    },
+    {
      "text": "Wed Mar 31 · 7:00–7:45 PM · Online on Zoom",
      "event": "https://luma.com/spanish-nwef"
     },
@@ -2942,6 +3444,7 @@
    ],
    "events": {
     "https://luma.com/spanish-ovn1": "2027-03-29T19:00",
+    "https://luma.com/spanish-z959": "2027-03-30T19:30",
     "https://luma.com/spanish-nwef": "2027-03-31T19:00"
    },
    "depends_on": null,
@@ -2952,7 +3455,7 @@
      "https://luma.com/spanish-ovn1"
     ]
    },
-   "fingerprint": "03460f57bfb11d975d83811fc6087d89c344d622c0ca70701a8e1b625d965508"
+   "fingerprint": "705c702d91ceb99ec987547381e8deda57265d3fd9397d1faab113860a4cf035"
   },
   {
    "id": "2027-03-26-cover-story",
@@ -2962,14 +3465,15 @@
    "slides": [
     {
      "image": "images/2027-03-26-cover-story.jpg",
-     "sha256": "831f9cf6008816d2a2629817be956681bd2ce296640804fc947ee90913ae65b5",
+     "sha256": "c9db4aa8d61a5a55cb21209bccfaf128023537a04e6831b128b3e0a5061528d9",
      "event": null,
      "lists_events": [
       "https://luma.com/spanish-ovn1",
+      "https://luma.com/spanish-z959",
       "https://luma.com/spanish-nwef"
      ],
      "video": "videos/2027-03-26-cover-story.mp4",
-     "video_sha256": "3e458d3762b3ee6b28e4e87f2bd3bf25c69adc294d3094b7795688522611e299",
+     "video_sha256": "97151843df2e33b5044eb48ce87dd8b7c8c0f2c6d70803b247c09f91255c2c80",
      "music": {
       "title": "Vida de mi vida",
       "performer": "Jorge Balmaceda / Alberto Kloss",
@@ -2982,10 +3486,11 @@
    "caption_lines": [],
    "events": {
     "https://luma.com/spanish-ovn1": "2027-03-29T19:00",
+    "https://luma.com/spanish-z959": "2027-03-30T19:30",
     "https://luma.com/spanish-nwef": "2027-03-31T19:00"
    },
    "depends_on": "2027-03-26-carousel",
-   "fingerprint": "5363845e76297624989fc634fd6cb054077073d480c433bce16b4dc1a6baabbb"
+   "fingerprint": "720c43507748c16a51bddd9a9d24e656c609bef9b57faa5a7ad6bfbdfc87eb18"
   },
   {
    "id": "2027-03-29-story",
@@ -3014,6 +3519,34 @@
    },
    "depends_on": null,
    "fingerprint": "7f735ced54fcd377e48ebb4dee53a65cb8ac545ab4ce4caad1abccf0b5061018"
+  },
+  {
+   "id": "2027-03-30-story",
+   "kind": "story",
+   "what": "Night-before Story: Patchwork",
+   "post_at": "2027-03-29T21:00",
+   "slides": [
+    {
+     "image": "images/2027-03-30-patchwork-story.jpg",
+     "sha256": "dfaeb45e4c152d7bda8fab5a7ae5a5356070b871b75e8bcfa52dcb43e71697f4",
+     "event": "https://luma.com/spanish-z959",
+     "video": "videos/2027-03-30-patchwork-story.mp4",
+     "video_sha256": "36e3263d6b73c5cb667885bba91c9c9b77b8fddb691ee2ba78c2f4466eca6226",
+     "music": {
+      "title": "La paloma azul",
+      "performer": "Jesús Abrego / Leopoldo Picazo",
+      "year": "1907",
+      "record": "Victor 62039",
+      "source": "https://www.loc.gov/item/jukebox-6537/"
+     }
+    }
+   ],
+   "caption_lines": [],
+   "events": {
+    "https://luma.com/spanish-z959": "2027-03-30T19:30"
+   },
+   "depends_on": null,
+   "fingerprint": "bc9673a55850c9c32786f17877665a63a2bf6818f5af3cda6c197f32e09b3ee8"
   },
   {
    "id": "2027-03-31-story",
@@ -3986,54 +4519,28 @@
   "2026-12-14-story": "511d473401f8841b2aa0a7d26d150a2a7ba2859b157fe64383f1eff7cddd9a7e",
   "2026-12-16-story": "edc27262b922992be2421cdb265037be40cbd074adf65aff6193a7a5a1c67309",
   "2026-12-18-break": "2d67e0e5a573f113e7c3e23d9e69d2c0c86d0caf89e4b8d411d58105aa6bacd9",
-  "2027-01-01-carousel": "886fa9e8f4567aaa5af9df6be5deea493583a9cdfbc67ac7f7224c3dab650ee6",
-  "2027-01-01-cover-story": "3d2d07b1ee185a5a021a442e7f780ba6fac8d8a40b8cf1adeda56a57d1b369bc",
   "2027-01-04-story": "a005ec54652f5577ea55c270859af2fd56935ad3331b7e96477db6a2c6b2af9c",
   "2027-01-06-story": "56289b913ee35a5b1c992aac1df58780748c68864d61619557606dd72ab35407",
-  "2027-01-08-carousel": "169dd425bee94d2f07e88200fc8ccdd96b8c4695dd1c24c467a376a97f7648a1",
-  "2027-01-08-cover-story": "241a383c81e53112560335b61eb835cd01d7e956bf72c49432433c240d983d83",
   "2027-01-11-story": "51e119c0977cf842afa2f647ab9965b77f68098fe60f6915660af63741c1bb82",
   "2027-01-13-story": "0b2cd9951f99b53133708304bf3d81717b6ce6b78b1e692fed9a85a05f8d28cc",
-  "2027-01-15-carousel": "f737d9a886de90178191972ab59dd6fa6d19cf47d944d64965451d852c8fdb2f",
-  "2027-01-15-cover-story": "96dd2a725bfe8b0a82f832385ce754c966008c92b9e7af441c252b9a8f9aa776",
   "2027-01-20-story": "2d1b1fd8765932f841fbe6707157b8bf9fa95fbd82a328daab7aa25042e2d386",
-  "2027-01-22-carousel": "2698a7cc305067bf5db85498a540f9e2773d29cac2936d30f20a38694e2e5819",
-  "2027-01-22-cover-story": "a3c24293c07cb7a0574518b5a15b9035c0f4c26e181f6ba91bb5d1e640580a8d",
   "2027-01-25-story": "5fd3892cc1b023415063094c817eced7cfb39f9958fef3ed2854662124537bc0",
   "2027-01-27-story": "b9549ed7fe8cfd2e61054927c9051960a4598cf429a01e7503e7fb5fb7c745c7",
-  "2027-01-29-carousel": "11282ad455a3053f13c0a7233a81562229070896e7f4ef111009878b2a06dd2d",
-  "2027-01-29-cover-story": "f9d3a6ff124d6e067a61fd2bc7fe0044f5a9fdf65bf305ac0e3ee7ac1237effc",
   "2027-02-01-story": "e32f1f93fe1115ccfc2a9aca9798e6a335ccb4014bcce685c3ffb31986ff0ca2",
   "2027-02-03-story": "77b996eff79a7356340371faec803ada5b2faf4390dd1779a4608427fc30d6f5",
-  "2027-02-05-carousel": "da90240e2e53f00cf5f30d50691b571d376002b789baf197793e3b284f1c4361",
-  "2027-02-05-cover-story": "2e07cbbb4cf0276671328d0bfdbb3e6d8787cc0ae3322deb8c6fede1e64d9276",
   "2027-02-08-story": "e6c37a3ae3ccb18b7de7f04d2ca9f7702adb6a2f5f549d77eaa25eeb7287397e",
   "2027-02-10-story": "6fa4c9927db642bd7a4d9727342dcebfcc85fb50598c66feee243ace0253d434",
-  "2027-02-12-carousel": "7eac3281e508b1897a4f4f8666c2d63de00a0722cd9a89fa8c7fdde2364afd6d",
-  "2027-02-12-cover-story": "ce9cf375b240cad547ae555620a504144b8feca0feca26189fc2b99986d7b226",
   "2027-02-17-story": "fd84760aa58fb446859a4c1276912421038f85bc3e39b9b7deed2fb1a103cca1",
-  "2027-02-19-carousel": "ada4d9a54cb78f251e7b907b5d8a950057ec1145d002ed15fca056f47b0ad324",
-  "2027-02-19-cover-story": "e6b81ac5168a418644f01632e2bf68d945c5e1158aa5b690c25163a227bd6769",
   "2027-02-22-story": "2d3e34fbd4a1d6f0ffcd6537c59e7e096f7790ed8357b949ec9842ac1b3e3f97",
   "2027-02-24-story": "25559bfed7550ec496c0721bc0acf22dc8c7ea750e7da6b3453f945a6853150e",
-  "2027-02-26-carousel": "680fd27aaf10b8a7b9d803f389ce319e4527bdac49c3a9eabbd9a108f9453da1",
-  "2027-02-26-cover-story": "383b20dee403d03d2bf8bcf2c4b12c9af766165d77adbb44f07baa9866bc6154",
   "2027-03-01-story": "2daa5357411e66a7b5ed0576935544493e43ef0f2c316b6c0f9108dc76cedd72",
   "2027-03-03-story": "af8a85e1a1235037db888bb6f54bbe75aaf5ccf645d80951a474765e28b1301d",
-  "2027-03-05-carousel": "6922073bd90545a4162e76f31137aebee09ef9e3501a1e2118c89d1b92437a8d",
-  "2027-03-05-cover-story": "b35c13ca0d6be629f69dced72c3b0c7123009aa07aa2ab4e6cda6cdafc74e1ce",
   "2027-03-08-story": "47ae7441d003fcb5887386e578f9ed384957fe89f080be0f94c33cec6ddeb508",
   "2027-03-10-story": "bdde1003a5ec89ca57f51519f68153134a0293c0745d51636b8a5af0652a951d",
-  "2027-03-12-carousel": "08fd8d059c5047d2ebbdd47c5917b4b6af9dc5bf9c6c97b800f579793af3e601",
-  "2027-03-12-cover-story": "b8335685b1ac759710153a693bb2322a17bb5c98f9321e48f68067ce81699525",
   "2027-03-15-story": "47c65eb34f760256c0bf40406ee8ff427a55bb142ec2de2f5e5e0a56b2d504e0",
   "2027-03-17-story": "e4420a9dbbbab3383879fdb8566e2948cd33ab8fd1b108add22f61b8638d1684",
-  "2027-03-19-carousel": "78e1f3b10800fed2a04e8eb19062eac7b46a2fb7e78130c5ff8a5fde3f2ee8dd",
-  "2027-03-19-cover-story": "166daf967ebd2cc3f2ba08ed3ed1babf8a5e8ff9e833bb9cdf454d49e7c2a14c",
   "2027-03-22-story": "822d6d9f175ee2447767335478a6721de32670f63107f432c91979c2e7eeac62",
   "2027-03-24-story": "e58de5ec6688d3d2291dcaa8b8f16e4c7850f2453b7586b7b481f4b10ba34cd6",
-  "2027-03-26-carousel": "03460f57bfb11d975d83811fc6087d89c344d622c0ca70701a8e1b625d965508",
-  "2027-03-26-cover-story": "5363845e76297624989fc634fd6cb054077073d480c433bce16b4dc1a6baabbb",
   "2027-03-29-story": "7f735ced54fcd377e48ebb4dee53a65cb8ac545ab4ce4caad1abccf0b5061018",
   "2027-03-31-story": "87a728180a39da2d8c7fc560c354a01f919f8f246bb0f86b334050ce9c5cb82e",
   "2027-04-02-carousel": "4ab41e502a3fcd46ce676be4c3305c2bf5b155547f7ba67b9e6fa786d876af0b",
@@ -4061,6 +4568,45 @@
   "2027-05-12-story": "eac44b502c4123c25aed240c1fbe7d53c101f44ab1599336c0edd22abfeca7d6",
   "2026-12-04-carousel": "e9cd34d133d0e63e61201a9decf327af7d7d20a927832977297ac288aef0e554",
   "2026-12-04-cover-story": "2e1bf26d708ab40c012c563b9247f72cb1e8a7851e14831324aa2274fa6d3065",
-  "2026-12-09-liberation-center-story": "79361ee2950409e2280edd0734e502dcd3655e80754dd0699dd649af7af6db1b"
+  "2026-12-09-liberation-center-story": "79361ee2950409e2280edd0734e502dcd3655e80754dd0699dd649af7af6db1b",
+  "2027-01-05-story": "6c62a47139c49f5e9c241a887f1f3b6b29112b6f6239d0ad85f48c53eedf639e",
+  "2027-01-12-story": "889acb36ae484992ba14cdc9db127a2a242fbe548d0df1322a759ac4c7d26e5a",
+  "2027-01-19-story": "a5762e6f35221e484749341575c38e5d9c1d289ea78c48ef852495375803d0be",
+  "2027-01-26-story": "cae08e57db53873177ca5292a9d5260ae9ebdce0a73d84048acc7b6da5babafa",
+  "2027-02-02-story": "0ab35e7d5fbe6e658e21bb7a42848f19a5c9939d5784811bfb2fd70872f24166",
+  "2027-02-09-story": "f708c2ea1025b724c941dda7f1ccef72cf7b5305f2f0b6db6e3aa2c43388f567",
+  "2027-02-16-story": "ce8b0b00e3921fccfa5fbbd870df978b10b44acd961e49928d6cf68abeaa0a64",
+  "2027-02-23-story": "8158d3c3aae383df2508fa963b0e94c0ebed8043d3abe06b8c6b20093d28f6c1",
+  "2027-03-02-story": "71a34e4eea3fd259062b91dd767b2653fdcc2a411c97f7e1c5d274e079ef6df8",
+  "2027-03-09-story": "7b2d3868b5dfd76eeefd188ccc1279ad51837886b9fd62a8dd72bd35af1440e7",
+  "2027-03-16-story": "5f4ad9d1f70721062e397f5268b24684ea50bd4c263932585f4e429c92fb6b9a",
+  "2027-03-23-story": "9424fdd054f625db093dc34aaa581fac06cf9484276c25e1c3d73c8a783fdb82",
+  "2027-03-30-story": "bc9673a55850c9c32786f17877665a63a2bf6818f5af3cda6c197f32e09b3ee8",
+  "2027-01-01-carousel": "4e08630a5c28970a2e94645cf96044b9451e504bec96a239912cb62fbd780a55",
+  "2027-01-01-cover-story": "bc7a14027c9d3a5c77cf39138769b1d8ba8d9fa407a1659be11a2396ee0a83d7",
+  "2027-01-08-carousel": "d907fd95a6d9e92bacfaba243181eb2ab376c1aae3da5aa49d84199b7fecac03",
+  "2027-01-08-cover-story": "9ac51f3dbf769bea402f0741dad6b1215b2b4098961e7452363ab13287174039",
+  "2027-01-15-carousel": "5a59677f1341259f20f4135978eb25c3aef286d05bc574587c2288b6cd094d87",
+  "2027-01-15-cover-story": "e8f1b884d610ca121a0994e1846083644f7a03d95cd5569005a3fe79818f0d42",
+  "2027-01-22-carousel": "8fca131a313326817b0ac895827747af64847c14083abf903b0ce7e3d4632727",
+  "2027-01-22-cover-story": "820a9b7afbc5c186383af5d8498cfc80c631b666319ecfc5bb9c5e5d457234dc",
+  "2027-01-29-carousel": "32552a573698788d12ead710a0026e6ea02933b268f1ea9eb6806d011e808167",
+  "2027-01-29-cover-story": "950c99124c90246d9a21002f8fff072d7d7d38650eb39a58246e798f6af0aca5",
+  "2027-02-05-carousel": "0319e158079ac0c22911a5c95575dec15dca80aa5f008eda9a037238e32d50e9",
+  "2027-02-05-cover-story": "f2379b27d9b34deff41caa4b00ea24f8b8ee2f155df687044f59b55e0b706e66",
+  "2027-02-12-carousel": "925ca40a94f8fe79307158fa76ba4caee6f6597e3d90297def1e62e1dc384b14",
+  "2027-02-12-cover-story": "94f11e176e6b7f185762140e5b42125d3cc8f5d053d38b2c9eaf154a8a32fef2",
+  "2027-02-19-carousel": "e42edd0bdbe3ddb98cccffc9ac787db6b3cb86c21bf7c4a1d8b01d344dde0242",
+  "2027-02-19-cover-story": "6694dfefa29ed339a67ca78a369edb4e1a865123b501b9f0703821525f6ee1b4",
+  "2027-02-26-carousel": "3b8b35098b7625a161386994430c18b31ec7dae8f2b4799296bbbecb7e6dc22e",
+  "2027-02-26-cover-story": "dd319789e77552518be223bf69040537723142fbad4ea52840b5e946a6325be4",
+  "2027-03-05-carousel": "d633e1f5c34fa8ca586c7fcc60ff5723940ab8eeaa61e86dbe8245626c58cddf",
+  "2027-03-05-cover-story": "adf9807aaf154ff12e58679eb31e8eb536c5f75614374ffc78748e4526f63442",
+  "2027-03-12-carousel": "2bae8d8400fbfd9521eb078eacfa16b0c0515e7ec63e4a0c7de70771e81db0ae",
+  "2027-03-12-cover-story": "3cce48f1c87418c63478cc4829505e20113bd107c4cac0e9997a4aa349a80e6a",
+  "2027-03-19-carousel": "90bd52aa8fc5ddda5a5897030d3028f4a1854f7e0dd614da042686077a262c7a",
+  "2027-03-19-cover-story": "09fa43527253bbb196822ace74d65d0a9a76526f412a549db99740bdb03d5e55",
+  "2027-03-26-carousel": "705c702d91ceb99ec987547381e8deda57265d3fd9397d1faab113860a4cf035",
+  "2027-03-26-cover-story": "720c43507748c16a51bddd9a9d24e656c609bef9b57faa5a7ad6bfbdfc87eb18"
  }
 }

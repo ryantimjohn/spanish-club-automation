@@ -61,6 +61,11 @@
    "sha256": "41ff057a4654c7f75b675f84650df19c2c686d93496aa720b4cf01ae5890f451",
    "approved": true
   },
+  "images/2027-01-05-patchwork-45.jpg": {
+   "image": "facebook/images/2027-01-05-patchwork-square.jpg",
+   "sha256": "c9db05abe419b0b8d44a6d196ce69a419c8c1b7414768f294a3ffa7d90d3bd30",
+   "approved": true
+  },
   "images/2027-01-06-online-45.jpg": {
    "image": "facebook/images/2027-01-06-online-square.jpg",
    "sha256": "3e0b102949f79af3c5634f30a61f8ab8c937e83337c65188f5916c76bf1f2369",
@@ -71,9 +76,19 @@
    "sha256": "5ec47ac1545aafa16033cc90a82fb3286f6e8d4810710f032c90af8444733804",
    "approved": true
   },
+  "images/2027-01-12-patchwork-45.jpg": {
+   "image": "facebook/images/2027-01-12-patchwork-square.jpg",
+   "sha256": "d328f148489799cd95376ae9a4fadeff5fd3c602e7e0c7c9d4809a8118b19563",
+   "approved": true
+  },
   "images/2027-01-13-online-45.jpg": {
    "image": "facebook/images/2027-01-13-online-square.jpg",
    "sha256": "9d17ecf32492b1eb0ec0a8acbfb1bc7fd19b9c8b3ff361ebe1a30ff82e8c9045",
+   "approved": true
+  },
+  "images/2027-01-19-patchwork-45.jpg": {
+   "image": "facebook/images/2027-01-19-patchwork-square.jpg",
+   "sha256": "3584ce837d39382e7b8ae2acb93f596f995362623e4328b4e634f8b0f18ebd18",
    "approved": true
   },
   "images/2027-01-20-online-45.jpg": {
@@ -86,6 +101,11 @@
    "sha256": "4f606375fd2899f1fe3e8a302f8941431a2523b64e9472d0404e527cf5a4030c",
    "approved": true
   },
+  "images/2027-01-26-patchwork-45.jpg": {
+   "image": "facebook/images/2027-01-26-patchwork-square.jpg",
+   "sha256": "6af41bf48e37746fbdd6f897a4a61518cb59998892688708ae063fa7d0658199",
+   "approved": true
+  },
   "images/2027-01-27-online-45.jpg": {
    "image": "facebook/images/2027-01-27-online-square.jpg",
    "sha256": "1dcc09ce557026c332a2f1b75d3a6df31765f3ecb9334be800eabfbbba901839",
@@ -94,6 +114,11 @@
   "images/2027-02-01-st-stephens-45.jpg": {
    "image": "facebook/images/2027-02-01-st-stephens-square.jpg",
    "sha256": "29cc90f84b655bf4c265a5c99caf8a2443be26ce2d7facfe0c0de23acb1ad9ec",
+   "approved": true
+  },
+  "images/2027-02-02-patchwork-45.jpg": {
+   "image": "facebook/images/2027-02-02-patchwork-square.jpg",
+   "sha256": "a310e77b96d5dac780584c3df9163de89e35195dc74aa3ccf8c81075c5b3bfea",
    "approved": true
   },
   "images/2027-02-03-online-45.jpg": {
@@ -106,9 +131,19 @@
    "sha256": "043faf845690b89aa02aae7ecdf1a13b4a3db0ce71906bc27470e3a4a232ff2b",
    "approved": true
   },
+  "images/2027-02-09-patchwork-45.jpg": {
+   "image": "facebook/images/2027-02-09-patchwork-square.jpg",
+   "sha256": "f693987db0162579601eb994745a7eda3bb5ddfe47e85b5f19480b7cbe252655",
+   "approved": true
+  },
   "images/2027-02-10-online-45.jpg": {
    "image": "facebook/images/2027-02-10-online-square.jpg",
    "sha256": "932a182dfc1b56cddb0b2d907d322aae9f72abd937255d8d4d67bf06e3ccd61f",
+   "approved": true
+  },
+  "images/2027-02-16-patchwork-45.jpg": {
+   "image": "facebook/images/2027-02-16-patchwork-square.jpg",
+   "sha256": "ad833eaf77415e8543ff1765683cc882f14452c0fd29c751c471246a80a5608c",
    "approved": true
   },
   "images/2027-02-17-online-45.jpg": {
@@ -121,6 +156,11 @@
    "sha256": "147918d865488417971ee1a7d8afb461f93db684ec35b6a014b03ea48b87faba",
    "approved": true
   },
+  "images/2027-02-23-patchwork-45.jpg": {
+   "image": "facebook/images/2027-02-23-patchwork-square.jpg",
+   "sha256": "6c2ffbe95d6e72edaad3774390b628942c7f8971382b0b4fa29a303c33cea14f",
+   "approved": true
+  },
   "images/2027-02-24-online-45.jpg": {
    "image": "facebook/images/2027-02-24-online-square.jpg",
    "sha256": "e5b832f520f72f5127bc8ff0dca6b8bb715e23cd2253613d5c666dde05868f46",
@@ -129,6 +169,11 @@
   "images/2027-03-01-st-stephens-45.jpg": {
    "image": "facebook/images/2027-03-01-st-stephens-square.jpg",
    "sha256": "8c4e22c7586424fab463b55d41a59e461a819b9ebbe04ac79fd9c57fe0a2b91c",
+   "approved": true
+  },
+  "images/2027-03-02-patchwork-45.jpg": {
+   "image": "facebook/images/2027-03-02-patchwork-square.jpg",
+   "sha256": "e92f895727915a484689edb9dcbcb06aa1bda8855adfcfd1eb2ee5bfc44e48f8",
    "approved": true
   },
   "images/2027-03-03-online-45.jpg": {
@@ -141,6 +186,11 @@
    "sha256": "aa5bab57ad7f39a8e32b7326fa35860080071d1edc77860f6a9152ded3b29375",
    "approved": true
   },
+  "images/2027-03-09-patchwork-45.jpg": {
+   "image": "facebook/images/2027-03-09-patchwork-square.jpg",
+   "sha256": "367bcdcbb8d3262342a2d21a06ffc9d76e47cea301359007313b56acb43d0243",
+   "approved": true
+  },
   "images/2027-03-10-online-45.jpg": {
    "image": "facebook/images/2027-03-10-online-square.jpg",
    "sha256": "dcf2d3a5084098f19efa2fe238a8035abe57bfc7be8cd75e0a10a69706c8e377",
@@ -149,6 +199,11 @@
   "images/2027-03-15-st-stephens-45.jpg": {
    "image": "facebook/images/2027-03-15-st-stephens-square.jpg",
    "sha256": "01b981961ca6b6a0f590f4d92c424738ee1d368187aab0efe4f941c9257d51e7",
+   "approved": true
+  },
+  "images/2027-03-16-patchwork-45.jpg": {
+   "image": "facebook/images/2027-03-16-patchwork-square.jpg",
+   "sha256": "af69af01e2ac15183aefa0ac6fb0a46f1c8e07be326f7efa542d4d1b0011f101",
    "approved": true
   },
   "images/2027-03-17-online-45.jpg": {
@@ -161,6 +216,11 @@
    "sha256": "4f447f134ace29f6a09142fa8d96b2bb4847efd2a9db82e6f2cea9b0b057b744",
    "approved": true
   },
+  "images/2027-03-23-patchwork-45.jpg": {
+   "image": "facebook/images/2027-03-23-patchwork-square.jpg",
+   "sha256": "419db077208f71a6c1d809cbee1338282947e651803b3295a8cfcdc78522c679",
+   "approved": true
+  },
   "images/2027-03-24-online-45.jpg": {
    "image": "facebook/images/2027-03-24-online-square.jpg",
    "sha256": "6295ce649011d193cafa2d0ae21d29dbdf30d6c4f125b1418a3ce50f94f09506",
@@ -169,6 +229,11 @@
   "images/2027-03-29-st-stephens-45.jpg": {
    "image": "facebook/images/2027-03-29-st-stephens-square.jpg",
    "sha256": "8e1692ebafa77b11a0ac4bb02f887a39f4a96c56131baf796a11657c2356c392",
+   "approved": true
+  },
+  "images/2027-03-30-patchwork-45.jpg": {
+   "image": "facebook/images/2027-03-30-patchwork-square.jpg",
+   "sha256": "c040114a11807a46d5d72466c3f01494c2c6cd928ed11afc23bfdbc185f638e2",
    "approved": true
   },
   "images/2027-03-31-online-45.jpg": {
@@ -241,6 +306,61 @@
   "images/2026-12-07-st-stephens-45.jpg": {
    "image": "meetup/images/2026-12-07-st-stephens.png",
    "sha256": "b321fd16887285dae240354c3988c374d1af5135454472a39086e25404234370",
+   "approved": true
+  },
+  "images/2027-01-04-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-01-04-st-stephens.png",
+   "sha256": "43c4788ea9eaf6f13a99169851b29a1ecb78f37c047cc49bc397f91e031393b6",
+   "approved": true
+  },
+  "images/2027-01-11-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-01-11-st-stephens.png",
+   "sha256": "d6cbc1c1f5f0b5e44a1abfced244ed510b79b610e1055625870e3da70204f3dc",
+   "approved": true
+  },
+  "images/2027-01-25-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-01-25-st-stephens.png",
+   "sha256": "929a644c9d47d9d6a21be40336ea3212dd30055050fee05ca4267e64463144f9",
+   "approved": true
+  },
+  "images/2027-02-01-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-02-01-st-stephens.png",
+   "sha256": "ca8d5dae5084a75d60b0f12a56c408045d932de3f67ab20a5ce3b2128a6d7492",
+   "approved": true
+  },
+  "images/2027-02-08-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-02-08-st-stephens.png",
+   "sha256": "7d857278e7e74880b94e82bb3ebbd8e1a67e309c06ab2e9115d5df8b8107522a",
+   "approved": true
+  },
+  "images/2027-02-22-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-02-22-st-stephens.png",
+   "sha256": "146fdb5b543ee2fd4cef9a5822ca19bb955de157e33c902b20bd66982c55ddf9",
+   "approved": true
+  },
+  "images/2027-03-01-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-03-01-st-stephens.png",
+   "sha256": "8282c1ecb326ab0c510fec2063531ccbfc3b1f762600bff4b17de41c73813f3f",
+   "approved": true
+  },
+  "images/2027-03-08-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-03-08-st-stephens.png",
+   "sha256": "a71bc6da75b664a8c39d009866f26ea7486e38693c494328a2a427928b6dc255",
+   "approved": true
+  },
+  "images/2027-03-15-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-03-15-st-stephens.png",
+   "sha256": "31c768e56bbd62d1042576933b373e89c24144a36c05e637bd48e2bfbc72c040",
+   "approved": true
+  },
+  "images/2027-03-22-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-03-22-st-stephens.png",
+   "sha256": "3ae6de17ada779edb82fdb3be274f080368d291ecdb002534b484217f60bf8e3",
+   "approved": true
+  },
+  "images/2027-03-29-st-stephens-45.jpg": {
+   "image": "meetup/images/2027-03-29-st-stephens.png",
+   "sha256": "2ed55d74d112e70759c25a5b22088878287a95ba7cf145a78af879c6e68e07c3",
    "approved": true
   }
  }
