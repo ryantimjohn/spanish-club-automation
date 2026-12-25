@@ -34,5 +34,9 @@
   "message_id": "1583486011638554717",
   "status": "posted",
   "what": "break"
+ },
+ "2026-12-25": {
+  "status": "skipped",
+  "what": "break-continues"
  }
 }
