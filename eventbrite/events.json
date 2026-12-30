@@ -162,6 +162,20 @@
   "ticket_end": "2027-01-21T00:45:00Z",
   "title": "Spanish Club for Socialists - Online"
  },
+ "evt-NVml4VuQe8VuEE5": {
+  "draft": false,
+  "eventbrite_id": "2008208115533",
+  "eventbrite_url": "https://www.eventbrite.com/e/spanish-club-for-socialists-patchwork-tickets-2008208115533",
+  "fingerprint": "c478f4b331cd4b85",
+  "image_sha": "fef3863e28e46289",
+  "luma_url": "https://luma.com/spanish-wpt7",
+  "made_by": "sync",
+  "start": "2027-02-03T00:30:00.000Z",
+  "status": "published",
+  "ticket_class_id": "3466767018",
+  "ticket_end": "2027-02-03T02:00:00Z",
+  "title": "Spanish Club for Socialists - Patchwork"
+ },
  "evt-Nv1AjWdfsP43pT9": {
   "draft": false,
   "eventbrite_id": "2006122777230",
