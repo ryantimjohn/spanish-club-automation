@@ -65,7 +65,9 @@
  "evt-dBMxyPz4I3xOLEf": {
   "at": "2026-12-30T10:08-05:00",
   "event": "2026-12-30",
-  "status": "sending"
+  "invited": 803,
+  "skipped": 0,
+  "status": "sent"
  },
  "evt-gNkVxaoC0i0mFQO": {
   "at": "2026-11-12T17:07-05:00",
