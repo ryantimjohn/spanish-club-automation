@@ -252,7 +252,11 @@
   "note": "Not posted by the auto-poster: it was off from Dec 7 to Dec 24, 2026, while Meta had the club's app restricted. This was one of the posts in social/post-by-hand for the organizer to post by hand."
  },
  "2027-01-01-carousel": {
-  "status": "publishing",
-  "at": "2027-01-01T09:09-05:00"
+  "status": "posted",
+  "at": "2027-01-01T09:09-05:00",
+  "media_id": "18435542524158097",
+  "permalink": "https://www.instagram.com/p/Dhp-z7-l22T/",
+  "cover_included": true,
+  "notes": []
  }
 }
