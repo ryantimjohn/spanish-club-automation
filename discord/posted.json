@@ -38,5 +38,10 @@
  "2026-12-25": {
   "status": "skipped",
   "what": "break-continues"
+ },
+ "2027-01-01": {
+  "at": "2027-01-01T09:07-05:00",
+  "status": "posting",
+  "what": "week"
  }
 }
