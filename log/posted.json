@@ -260,7 +260,11 @@
   "notes": []
  },
  "2027-01-01-cover-story": {
-  "status": "publishing",
-  "at": "2027-01-01T09:10-05:00"
+  "status": "posted",
+  "at": "2027-01-01T09:10-05:00",
+  "media_id": "18086421323746049",
+  "permalink": "https://www.instagram.com/stories/spanishclubforsocialists/4065057043788992656",
+  "cover_included": true,
+  "notes": []
  }
 }
